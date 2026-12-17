@@ -130,7 +130,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
   <canvas id="tcv"></canvas>
   <div class="tbox wrap">
     <h1>Strażnik<span>Dzień Zagłady</span></h1>
-    <p class="mut">Vorath, tytan z zielonego kryształu, chce zgasić w ludziach wiarę w siebie. Jego bronią są strach, wstyd i raniące słowa. Tylko ty możesz go zatrzymać.</p>
+    <p class="mut">Vorath, Żelazny Władca w zielonym płaszczu, chce zgasić w ludziach wiarę w siebie. Jego bronią są strach, wstyd i raniące słowa. Tylko ty możesz go zatrzymać.</p>
     <button class="p" id="bCont">Kontynuuj</button>
     <button id="bNew">Nowy bohater</button>
     <button id="bCodeT">Mam kod zapisu</button>
@@ -211,7 +211,7 @@ const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- DATA ---------- */
-const SUITS=[{n:'Szmaragd',c:'#2bff9a',d:'#0b5a38'},{n:'Noc',c:'#7ad7ff',d:'#103556'},{n:'Płomień',c:'#ffb347',d:'#6b360c'},{n:'Fiolet',c:'#c99bff',d:'#3d1f6b'}];
+const SUITS=[{n:'Szmaragd i złoto',c:'#2bff9a',d:'#0b5a38'},{n:'Noc',c:'#7ad7ff',d:'#103556'},{n:'Płomień',c:'#ffb347',d:'#6b360c'},{n:'Fiolet',c:'#c99bff',d:'#3d1f6b'}];
 const VALUES=[
  {id:'odwaga',n:'Odwaga',d:'Szmaragdowy wybuch zadaje +60% obrażeń.',q:'Odwaga to nie brak strachu. To działanie mimo strachu.'},
  {id:'spryt',n:'Spryt',d:'Dwie słabsze wiązki boczne trafiają wrogów z boku.',q:'Najpierw myślę, potem działam. To moja supermoc.'},
@@ -285,14 +285,14 @@ const RIVAL=['Ciesz się zwycięstwem na całego. Radość po wygranej to paliwo
 const GROW=['Porażka to nie koniec. To dane treningowe: teraz wiesz, jak walczy wróg.','Najlepsi bohaterowie przegrywali wiele razy. Różnica? Zawsze wracali.','Twój mózg właśnie się uczy. Każda próba buduje nowe połączenia.','Nie przegrałeś. Zrobiłeś rozpoznanie terenu.','Upadek bohatera to tylko przerwa przed powrotem.'];
 const CH=[
  {n:'Pierwszy sygnał',pl:'Miasto o zmierzchu',bg:['#0b2c1d','#020805'],a:'#0f3a26',b:'#071a10',sil:'city',en:['dron','dron','zyg'],mind:'g',
-  boss:{k:'kolos',n:'Kolos Zagłady',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
-  intro:[['N','Nad miastem otwiera się zielony portal. To znak Voratha, tytana z kryształu, który chce zgasić w ludziach wiarę w siebie.'],['V','Mali ludzie. Wystarczy, że powiem im, jacy są słabi. Sami w to uwierzą.'],['N','{name}, to twój pierwszy dzień jako Strażnik. Twoja moc nie bierze się z wyglądu ani z mięśni. Bierze się z tego, co cenisz: {val}.']],
-  pre:[['V','Mój Kolos zmiażdży cię, zanim zdążysz się zawstydzić.']],
+  boss:{k:'najemnik',n:'Łamignat, najemnik Voratha',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
+  intro:[['N','Nad miastem otwiera się zielony portal. To znak Voratha, Żelaznego Władcy w zielonym płaszczu, czarnoksiężnika, który chce zgasić w ludziach wiarę w siebie.'],['V','Mali ludzie. Wystarczy, że powiem im, jacy są słabi. Sami w to uwierzą.'],['N','{name}, jesteś Strażnikiem, mistrzem iluzji w zielono-złotym płaszczu. Umiesz tworzyć swoje klony i rzucać sztyletami światła. Ale twoja prawdziwa moc nie bierze się z wyglądu ani z mięśni. Bierze się z tego, co cenisz: {val}.']],
+  pre:[['V','Mój najemnik Łamignat zmiażdży cię, zanim zdążysz się zawstydzić.'],['N','Łamignat to tylko pięści i krzyk. Pierwszy z sześciu wrogów, każdy kolejny będzie silniejszy.']],
   les:{t:'Moc z wartości',x:'Twoja siła pochodzi z tego, kim jesteś i co robisz, a nie z tego, jak wyglądasz. Wygląd to kostium. Wartości to reaktor, który go zasila.'}},
  {n:'Las szeptów',pl:'Mroczny las pełen cieni',bg:['#062a1a','#010a05'],a:'#0b3321',b:'#04140b',sil:'forest',en:['dron','cien','zyg','cien'],mind:'g',
-  boss:{k:'krolowa',n:'Królowa Szeptów',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
+  boss:{k:'czarodziejka',n:'Szeptucha, czarodziejka iluzji',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
   intro:[['Mira','Jestem Mira. Nie mówię dużo, ale słyszę wszystko. Cienie w tym lesie rzucają słowami.'],['Mira','Słowa nie mają mocy, dopóki w nie nie uwierzysz. Postaw tarczę wewnętrzną: zanim słowo w ciebie trafi, zdecyduj, czy to prawda.']],
-  pre:[['V','Moja Królowa zna każde słowo, które cię kiedyś zabolało.'],['Mira','Nie zna tego, które cię wzmocniło.']],
+  pre:[['V','Szeptucha zna każde słowo, które cię kiedyś zabolało. Jej iluzje wyglądają jak prawda.'],['Mira','Ty też znasz iluzje. Tylko twoje służą dobru.']],
   les:{t:'Tarcza wewnętrzna',x:'Głupi żart albo docinek to cudza opinia, nie fakt. Możesz go zatrzymać na tarczy: „To mówi więcej o nim niż o mnie”. Nie musisz odpowiadać atakiem i nie musisz w to wierzyć.'},
   ally:['Mira','Od teraz lecę z tobą. Moje zakłócacze spowalniają pociski wroga.']},
  {n:'Labirynt luster',pl:'Korytarze z krzywych zwierciadeł',bg:['#141f3a','#04060d'],a:'#1b2a4a',b:'#070b16',sil:'mirror',en:['zyg','panc','dron','cien'],mind:'cmp',
@@ -301,19 +301,19 @@ const CH=[
   pre:[['?','Spójrz na mnie. Jestem tobą, tylko lepszym. No dalej, porównaj się!']],
   les:{t:'Koniec porównań',x:'Porównujesz swoje „od środka” z cudzym „z zewnątrz”. To nieuczciwa walka. Jedyne uczciwe porównanie: ja dziś i ja wczoraj. Ciało nosi cię, gra, biega i przytula. Jest twoim kombinezonem, nie twoją oceną.'}},
  {n:'Burza w głowie',pl:'Szczyt, nad którym szaleje burza',bg:['#1b2b25','#050807'],a:'#1d3229',b:'#08110d',sil:'storm',en:['dron','zyg','panc','zyg'],mind:'st',
-  boss:{k:'burza',n:'Burzowiec',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{k:'robot',n:'Burzotron, maszyna paniki',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Bastion','Jestem Bastion. Duży i spokojny. Wiesz, czemu burza mnie nie przewraca? Bo oddycham.'],['Bastion','Wdech na cztery. Zatrzymaj na cztery. Wydech na cztery. Zatrzymaj na cztery. To oddech pudełkowy. Ciało się uspokaja, a głowa idzie za nim.'],['N','W tym rozdziale stres rośnie szybciej. Używaj Reaktora spokoju.']],
-  pre:[['V','Burzowiec zasieje w tobie panikę. Zobaczymy, jak strzelasz z drżącymi rękami.'],['Bastion','Najpierw oddech. Potem walka.']],
+  pre:[['V','Burzotron to maszyna, którą zbudowałem z ludzkiej paniki. Zobaczymy, jak strzelasz z drżącymi rękami.'],['Bastion','Najpierw oddech. Potem walka.']],
   les:{t:'Reaktor spokoju',x:'Stres to energia. Gdy jest jej za dużo, ręce drżą, a myśli pędzą. Oddech pudełkowy to przycisk, który masz zawsze przy sobie: w szkole, przed klasówką, po przykrym tekście.'},
   ally:['Bastion','Idę z tobą. Co kilka chwil postawię wokół ciebie bańkę, która zatrzyma jeden cios.']},
  {n:'Zamek samotności',pl:'Lodowa twierdza na krańcu świata',bg:['#0f1c27','#030609'],a:'#13263a',b:'#050a10',sil:'castle',en:['cien','panc','dron','cien'],mind:'sad',
-  boss:{k:'samotnosc',n:'Strażnik Samotności',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{k:'tytan',n:'Tytan Pustki',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Echo','Jestem Echo. Mówią, że jestem dziwny, bo widzę wzory i pamiętam każdy szczegół. Kiedyś zamknąłem się tutaj sam.'],['Echo','Smutek mnie tu zamknął. Ale smutek to nie wróg. Wrogiem jest to, że nikomu o nim nie mówiłem.']],
-  pre:[['V','Samotność to moja najlepsza broń. Każdy bohater w końcu zostaje sam.'],['Mira','Nie on.'],['Bastion','Nie dzisiaj.']],
+  pre:[['V','Tytan Pustki chce wymazać każdą przyjaźń we wszechświecie. Każdy bohater w końcu zostaje sam.'],['Mira','Nie on.'],['Bastion','Nie dzisiaj.']],
   les:{t:'Smutek i odrzucenie',x:'Smutek po odrzuceniu jest normalny. Znaczy, że zależy ci na ludziach. Nie musisz go ukrywać. Powiedz komuś zaufanemu. Wystarczy kilku dobrych przyjaciół, nie wszyscy.'},
   ally:['Echo','Dołączam. Widzę słabe punkty wrogów, więc twoje strzały czasem trafią podwójnie.']},
  {n:'Dzień Zagłady',pl:'Serce zielonego portalu',bg:['#1d3a10','#040a02'],a:'#24461a',b:'#081405',sil:'doom',en:['dron','zyg','panc','cien'],mind:'all',
-  boss:{k:'vorath',n:'Vorath',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
+  boss:{k:'vorath',n:'Vorath, Żelazny Władca',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
   intro:[['V','Przeszedłeś przez lustra i burze. Ale ja jestem wszystkimi twoimi wątpliwościami naraz.'],['Mira','Jesteśmy z tobą.'],['Bastion','Oddychaj.'],['Echo','Widzę jego wzór. Da się go pokonać.']],
   pre:[['V','Spójrz na siebie. Myślisz, że ktoś taki jak ty może mnie zatrzymać?'],['@','Tak. Bo nie walczę wyglądem. Walczę tym, kim jestem.']],
   les:{t:'Prawdziwe zwycięstwo',x:'Wygrałeś nie dlatego, że nigdy nie upadłeś. Wygrałeś, bo za każdym razem wstawałeś, oddychałeś i wybierałeś swoje wartości. Ta moc zostaje z tobą także poza grą.'}}];
@@ -404,25 +404,33 @@ function drawBg(c,w,h,t,ci,sil,flash){const C=CH[ci];
 }
 
 /* ---------- SPRITES ---------- */
-function drawHero(c,x,y,s,o){const su=SUITS[o.suit||0];c.save();c.translate(x,y);
+function drawHero(c,x,y,s,o){const su=SUITS[o.suit||0],gd='#f2c94c';c.save();c.translate(x,y);if(o.alpha!=null)c.globalAlpha=o.alpha;
  c.globalCompositeOperation='lighter';let g=c.createRadialGradient(0,0,0,0,0,s);g.addColorStop(0,su.c+'50');g.addColorStop(1,su.c+'00');c.fillStyle=g;c.beginPath();c.arc(0,0,s,0,7);c.fill();c.globalCompositeOperation='source-over';
- const w=Math.sin((o.t||0)*4)*s*.06;
- c.fillStyle=su.d;c.beginPath();c.moveTo(-s*.26,-s*.28);c.quadraticCurveTo(-s*.58,s*.2,-s*.5+w,s*.64);c.lineTo(s*.5+w,s*.64);c.quadraticCurveTo(s*.58,s*.2,s*.26,-s*.28);c.closePath();c.fill();
+ const w=Math.sin((o.t||0)*4)*s*.07;
+ c.fillStyle=su.d;c.beginPath();c.moveTo(-s*.3,-s*.3);c.quadraticCurveTo(-s*.7,s*.25,-s*.6+w,s*.74);c.quadraticCurveTo(0,s*.64,s*.6+w,s*.74);c.quadraticCurveTo(s*.7,s*.25,s*.3,-s*.3);c.closePath();c.fill();
+ c.strokeStyle=gd;c.lineWidth=Math.max(1,s*.025);c.stroke();
  c.fillStyle='#0a1510';rr(c,-s*.17,s*.18,s*.13,s*.38,s*.05);c.fill();rr(c,s*.04,s*.18,s*.13,s*.38,s*.05);c.fill();
- c.fillStyle=su.c;rr(c,-s*.19,s*.48,s*.16,s*.12,s*.04);c.fill();rr(c,s*.03,s*.48,s*.16,s*.12,s*.04);c.fill();
- c.fillStyle=su.d;rr(c,-s*.39,-s*.26,s*.13,s*.42,s*.06);c.fill();rr(c,s*.26,-s*.26,s*.13,s*.42,s*.06);c.fill();
- g=c.createLinearGradient(0,-s*.3,0,s*.25);g.addColorStop(0,su.c);g.addColorStop(1,su.d);c.fillStyle=g;
- c.beginPath();c.moveTo(-s*.29,-s*.29);c.lineTo(s*.29,-s*.29);c.lineTo(s*.2,s*.24);c.lineTo(-s*.2,s*.24);c.closePath();c.fill();
- c.fillStyle='#0a1510';c.fillRect(-s*.21,s*.12,s*.42,s*.06);
- c.fillStyle='#e4ff5c';c.beginPath();c.moveTo(0,-s*.21);c.lineTo(s*.1,-s*.08);c.lineTo(0,s*.05);c.lineTo(-s*.1,-s*.08);c.closePath();c.fill();
+ c.fillStyle=su.d;rr(c,-s*.19,s*.46,s*.16,s*.14,s*.04);c.fill();rr(c,s*.03,s*.46,s*.16,s*.14,s*.04);c.fill();c.fillStyle=gd;c.fillRect(-s*.19,s*.46,s*.16,s*.025);c.fillRect(s*.03,s*.46,s*.16,s*.025);
+ c.fillStyle='#0d2418';rr(c,-s*.4,-s*.26,s*.13,s*.42,s*.06);c.fill();rr(c,s*.27,-s*.26,s*.13,s*.42,s*.06);c.fill();
+ c.fillStyle=gd;c.fillRect(-s*.4,s*.04,s*.13,s*.06);c.fillRect(s*.27,s*.04,s*.13,s*.06);
+ c.fillStyle='#0d2418';c.beginPath();c.moveTo(-s*.29,-s*.29);c.lineTo(s*.29,-s*.29);c.lineTo(s*.2,s*.24);c.lineTo(-s*.2,s*.24);c.closePath();c.fill();
+ c.fillStyle=su.c;c.beginPath();c.moveTo(-s*.27,-s*.25);c.lineTo(-s*.08,s*.12);c.lineTo(-s*.2,s*.2);c.closePath();c.fill();c.beginPath();c.moveTo(s*.27,-s*.25);c.lineTo(s*.08,s*.12);c.lineTo(s*.2,s*.2);c.closePath();c.fill();
+ c.strokeStyle=gd;c.lineWidth=Math.max(1,s*.03);c.beginPath();c.moveTo(-s*.24,-s*.28);c.lineTo(0,s*.1);c.lineTo(s*.24,-s*.28);c.stroke();
+ c.fillStyle=gd;c.beginPath();c.ellipse(-s*.31,-s*.27,s*.11,s*.06,-.3,0,7);c.fill();c.beginPath();c.ellipse(s*.31,-s*.27,s*.11,s*.06,.3,0,7);c.fill();
+ c.fillRect(-s*.21,s*.12,s*.42,s*.06);c.fillStyle=su.c;c.fillRect(-s*.04,s*.12,s*.08,s*.06);
+ c.save();c.translate(s*.34,s*.14);c.rotate(-.5);c.fillStyle='#d8ffe9';c.beginPath();c.moveTo(-s*.03,0);c.lineTo(0,-s*.3);c.lineTo(s*.03,0);c.closePath();c.fill();c.fillStyle=gd;c.fillRect(-s*.07,0,s*.14,s*.03);c.fillRect(-s*.02,s*.03,s*.04,s*.07);c.restore();
  const hr=s*.23,hy=-s*.53;
- c.beginPath();c.arc(0,hy,hr+s*.04,0,7);c.fillStyle=su.c;c.fill();
+ c.beginPath();c.arc(0,hy,hr+s*.04,0,7);c.fillStyle=gd;c.fill();
  c.save();c.beginPath();c.arc(0,hy,hr,0,7);c.clip();
  const im=o.img;
  if(im&&im.complete&&im.naturalWidth){if(o.flip)c.scale(-1,1);c.drawImage(im,-hr,hy-hr,hr*2,hr*2)}
  else{c.fillStyle='#07120c';c.fillRect(-hr,hy-hr,hr*2,hr*2);c.fillStyle=su.c;c.beginPath();c.moveTo(-hr*.75,hy-hr*.1);c.lineTo(-hr*.12,hy+hr*.05);c.lineTo(-hr*.2,hy+hr*.22);c.lineTo(-hr*.7,hy+hr*.12);c.fill();c.beginPath();c.moveTo(hr*.75,hy-hr*.1);c.lineTo(hr*.12,hy+hr*.05);c.lineTo(hr*.2,hy+hr*.22);c.lineTo(hr*.7,hy+hr*.12);c.fill()}
  if(o.tint){c.fillStyle=o.tint;c.fillRect(-hr,hy-hr,hr*2,hr*2)}
- c.restore();c.restore()}
+ c.restore();
+ c.strokeStyle=gd;c.lineWidth=s*.045;c.beginPath();c.arc(0,hy,hr+s*.03,Math.PI*1.12,Math.PI*1.88);c.stroke();
+ c.fillStyle=gd;for(const sx of[-1,1]){c.beginPath();c.moveTo(sx*hr*.5,hy-hr*.9);c.quadraticCurveTo(sx*hr*1.35,hy-hr*1.3,sx*hr*1.05,hy-hr*2.05);c.quadraticCurveTo(sx*hr*.95,hy-hr*1.45,sx*hr*.15,hy-hr*1.02);c.closePath();c.fill()}
+ c.fillStyle=su.c;c.beginPath();c.moveTo(0,hy-hr*1.22);c.lineTo(hr*.12,hy-hr*1.05);c.lineTo(0,hy-hr*.92);c.lineTo(-hr*.12,hy-hr*1.05);c.closePath();c.fill();
+ c.restore()}
 function drawEn(c,e,t){c.save();c.translate(e.x,e.y);const r=e.r;
  if(e.type==='dron'){c.fillStyle='#0c2a1c';c.strokeStyle='#2bff9a';c.lineWidth=2;c.beginPath();for(let i=0;i<6;i++){const a=i*1.047+.52;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.stroke();
   c.strokeStyle='#2bff9a88';c.beginPath();c.arc(0,0,r*1.35,t*6,t*6+1);c.stroke();c.beginPath();c.arc(0,0,r*1.35,t*6+3.14,t*6+4.14);c.stroke();
@@ -435,30 +443,54 @@ function drawEn(c,e,t){c.save();c.translate(e.x,e.y);const r=e.r;
 function drawBoss(c,b,t,hx){const s=b.s;c.save();c.translate(b.x,b.y);
  if(b.stun>0)c.globalAlpha=.6+.4*Math.sin(t*30);
  const glow=(x,y,r,col)=>{c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalCompositeOperation='source-over'};
- if(b.k==='kolos'){glow(0,0,s*1.2,'#2bff9a44');c.fillStyle='#10201a';c.strokeStyle='#2bff9a';c.lineWidth=3;
-  for(let i=0;i<4;i++){c.save();c.rotate(i*1.57+t*.4);c.fillRect(s*.5,-s*.08,s*.5,s*.16);c.restore()}
-  c.beginPath();c.arc(0,0,s*.62,0,7);c.fill();c.stroke();c.fillStyle='#04110b';c.beginPath();c.arc(0,0,s*.36,0,7);c.fill();
-  const a=Math.atan2(1,(hx-b.x)/200);c.fillStyle='#e4ff5c';c.beginPath();c.arc(Math.cos(a)*s*.12,Math.sin(a)*s*.12,s*.16,0,7);c.fill()}
- else if(b.k==='krolowa'){glow(0,0,s*1.3,'#b06bff33');c.fillStyle='#140b1f';for(let i=0;i<9;i++){const a=i*.7+t;c.beginPath();c.arc(Math.cos(a)*s*.5,Math.sin(a)*s*.25+s*.2,s*.3,0,7);c.fill()}
-  c.beginPath();c.ellipse(0,0,s*.45,s*.6,0,0,7);c.fill();c.fillStyle='#2bff9a';c.beginPath();for(let i=-2;i<=2;i++){c.moveTo(i*s*.12-s*.05,-s*.5);c.lineTo(i*s*.12,-s*.8-(i===0?s*.1:0));c.lineTo(i*s*.12+s*.05,-s*.5)}c.fill();
-  c.fillStyle='#ff4d6d';c.beginPath();c.arc(-s*.15,-s*.15,s*.07,0,7);c.arc(s*.15,-s*.15,s*.07,0,7);c.fill()}
+ const poly=(pts,fill,stroke,lw)=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x*s,y*s):c.moveTo(x*s,y*s));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2;c.stroke()}};
+ if(b.k==='najemnik'){glow(0,0,s*1.1,'#ff7a3d33');
+  poly([[-.75,-.25],[-.35,-.45],[.35,-.45],[.75,-.25],[.55,.55],[-.55,.55]],'#2b2f33','#ff8a5c',2.5);
+  c.fillStyle='#3d4247';rr(c,-s*1.05,-s*.35,s*.3,s*.7,s*.08);c.fill();rr(c,s*.75,-s*.35,s*.3,s*.7,s*.08);c.fill();
+  c.fillStyle='#ff8a5c';rr(c,-s*1.08,s*.2,s*.36,s*.25,s*.06);c.fill();rr(c,s*.72,s*.2,s*.36,s*.25,s*.06);c.fill();
+  c.strokeStyle='#1a1c1e';c.lineWidth=s*.08;c.beginPath();c.moveTo(-s*.5,-s*.4);c.lineTo(s*.4,s*.5);c.moveTo(s*.5,-s*.4);c.lineTo(-s*.4,s*.5);c.stroke();
+  c.fillStyle='#1f2326';c.beginPath();c.arc(0,-s*.62,s*.28,0,7);c.fill();c.strokeStyle='#ff8a5c';c.lineWidth=2;c.stroke();
+  c.fillStyle='#ff4d2d';c.fillRect(-s*.2,-s*.68,s*.4,s*.08);c.strokeStyle='#5b6167';c.lineWidth=2;c.beginPath();c.moveTo(-s*.14,-s*.5);c.lineTo(-s*.04,-s*.42);c.moveTo(s*.14,-s*.5);c.lineTo(s*.04,-s*.42);c.stroke()}
+ else if(b.k==='czarodziejka'){glow(0,0,s*1.4,'#ff4fd833');
+  const sw=Math.sin(t*2)*s*.06;poly([[-.2,-.3],[.2,-.3],[.6+sw/s,.9],[-.6+sw/s,.9]],'#3a1050','#ff7ae6',2);
+  c.fillStyle='#f2c94c';c.beginPath();c.ellipse(0,-s*.42,s*.3,s*.42,0,Math.PI,0);c.fill();c.beginPath();c.moveTo(-s*.3,-s*.45);c.quadraticCurveTo(-s*.4,0,-s*.25,s*.15);c.lineTo(-s*.15,-s*.3);c.moveTo(s*.3,-s*.45);c.quadraticCurveTo(s*.4,0,s*.25,s*.15);c.lineTo(s*.15,-s*.3);c.fill();
+  c.fillStyle='#f6d7c3';c.beginPath();c.ellipse(0,-s*.45,s*.17,s*.22,0,0,7);c.fill();
+  c.fillStyle='#ff4fd8';c.beginPath();c.moveTo(-s*.18,-s*.68);c.lineTo(0,-s*.88);c.lineTo(s*.18,-s*.68);c.lineTo(0,-s*.74);c.fill();
+  c.fillStyle='#ff4fd8';c.beginPath();c.arc(-s*.07,-s*.47,s*.03,0,7);c.arc(s*.07,-s*.47,s*.03,0,7);c.fill();
+  for(const sx of[-1,1]){c.strokeStyle='#3a1050';c.lineWidth=s*.08;c.beginPath();c.moveTo(sx*s*.18,-s*.2);c.lineTo(sx*s*.6,-s*.05+Math.sin(t*3+sx)*s*.08);c.stroke();glow(sx*s*.65,-s*.05+Math.sin(t*3+sx)*s*.08,s*.25,'#ff4fd8cc')}}
  else if(b.k==='lustro'){glow(0,0,s*1.3,'#9fb6ff44');c.strokeStyle='#c9d6ff';c.lineWidth=3;c.fillStyle='#a9c4ff14';c.beginPath();c.moveTo(0,-s);c.lineTo(s*.75,0);c.lineTo(0,s);c.lineTo(-s*.75,0);c.closePath();c.fill();c.stroke();
   drawHero(c,0,s*.1,s*.95,{suit:S.hero.suit,img:heroImg,t,tint:'rgba(120,60,255,.35)',flip:true});
   c.strokeStyle='#ffffffaa';c.lineWidth=1.5;c.beginPath();c.moveTo(-s*.4,-s*.5);c.lineTo(-s*.1,-s*.1);c.lineTo(-s*.25,s*.2);c.moveTo(-s*.1,-s*.1);c.lineTo(s*.3,0);c.stroke()}
- else if(b.k==='burza'){glow(0,0,s*1.3,'#e4ff5c33');c.fillStyle='#1c2925';for(let i=0;i<7;i++){c.beginPath();c.arc(Math.cos(i*.9)*s*.5,Math.sin(i*.9+t)*s*.15,s*.38,0,7);c.fill()}
-  c.fillStyle='#e4ff5c';for(const sx of[-1,1]){c.beginPath();c.moveTo(sx*s*.28,-s*.15);c.lineTo(sx*s*.1,0);c.lineTo(sx*s*.2,0);c.lineTo(sx*s*.05,s*.18);c.lineTo(sx*s*.3,-s*.02);c.lineTo(sx*s*.2,-s*.02);c.fill()}
-  if(Math.sin(t*7)>.9){c.strokeStyle='#e4ff5c';c.lineWidth=2;c.beginPath();c.moveTo(0,s*.4);let yy=s*.4;for(let i=0;i<5;i++){yy+=s*.2;c.lineTo(rnd(-s*.3,s*.3),yy)}c.stroke()}}
- else if(b.k==='samotnosc'){glow(0,0,s*1.2,'#7ad7ff33');c.fillStyle='#132230';c.strokeStyle='#7ad7ff';c.lineWidth=2.5;c.beginPath();c.moveTo(-s*.5,s*.8);c.lineTo(-s*.55,-s*.2);c.lineTo(-s*.3,-s*.75);c.lineTo(s*.3,-s*.75);c.lineTo(s*.55,-s*.2);c.lineTo(s*.5,s*.8);c.closePath();c.fill();c.stroke();
-  c.fillStyle='#7ad7ff';c.fillRect(-s*.25,-s*.45,s*.5,s*.08);c.strokeStyle='#7ad7ff66';c.beginPath();for(let i=0;i<6;i++){c.moveTo(-s*.5,i*s*.12);c.lineTo(s*.5,i*s*.12+s*.06)}c.stroke()}
- else {glow(0,0,s*1.5,'#6dff3a55');c.fillStyle='#081a0e';c.strokeStyle='#6dff3a';c.lineWidth=2.5;
-  c.beginPath();c.moveTo(-s,-s*.05);c.lineTo(-s*.62,-s*.5);c.lineTo(-s*.32,-s*.3);c.lineTo(-s*.4,s*.5);c.lineTo(-s*.85,s*.35);c.closePath();c.fill();c.stroke();
-  c.beginPath();c.moveTo(s,-s*.05);c.lineTo(s*.62,-s*.5);c.lineTo(s*.32,-s*.3);c.lineTo(s*.4,s*.5);c.lineTo(s*.85,s*.35);c.closePath();c.fill();c.stroke();
-  c.beginPath();c.moveTo(-s*.4,-s*.35);c.lineTo(s*.4,-s*.35);c.lineTo(s*.5,s*.2);c.lineTo(0,s*.85);c.lineTo(-s*.5,s*.2);c.closePath();c.fill();c.stroke();
-  c.beginPath();c.moveTo(-s*.25,-s*.35);c.lineTo(-s*.28,-s*.7);c.lineTo(0,-s*.82);c.lineTo(s*.28,-s*.7);c.lineTo(s*.25,-s*.35);c.closePath();c.fill();c.stroke();
-  c.fillStyle='#6dff3a';c.beginPath();for(const [x0,h0] of[[-.32,.35],[-.16,.5],[0,.62],[.16,.5],[.32,.35]]){c.moveTo(s*(x0-.05),-s*.76);c.lineTo(s*x0,-s*(.76+h0));c.lineTo(s*(x0+.05),-s*.76)}c.fill();
-  c.fillStyle='#e4ff5c';c.beginPath();c.moveTo(-s*.2,-s*.6);c.lineTo(-s*.05,-s*.55);c.lineTo(-s*.2,-s*.52);c.moveTo(s*.2,-s*.6);c.lineTo(s*.05,-s*.55);c.lineTo(s*.2,-s*.52);c.fill();
-  glow(0,s*.05,s*.32*(1+.15*Math.sin(t*5)),'#e4ff5cdd');
-  c.strokeStyle='#6dff3aaa';c.lineWidth=1.5;c.beginPath();c.moveTo(0,s*.05);c.lineTo(-s*.25,s*.3);c.moveTo(0,s*.05);c.lineTo(s*.3,-s*.2);c.moveTo(0,s*.05);c.lineTo(s*.1,s*.5);c.stroke()}
+ else if(b.k==='robot'){glow(0,0,s*1.3,'#ff2d2d33');
+  if(Math.sin(t*6)>.6){c.strokeStyle='#ffe066';c.lineWidth=2;for(const sx of[-1,1]){c.beginPath();c.moveTo(sx*s*.7,0);let xx=sx*s*.7,yy=0;for(let i=0;i<4;i++){xx+=sx*s*.15;yy+=rnd(-s*.2,s*.2);c.lineTo(xx,yy)}c.stroke()}}
+  poly([[-.6,-.1],[-.3,-.3],[.3,-.3],[.6,-.1],[.45,.7],[-.45,.7]],'#8d99a6','#d8e0e8',2);
+  poly([[-.9,-.15],[-.62,-.12],[-.55,.5],[-.8,.55]],'#6b7682','#d8e0e8',2);poly([[.9,-.15],[.62,-.12],[.55,.5],[.8,.55]],'#6b7682','#d8e0e8',2);
+  glow(0,s*.2,s*.25*(1+.2*Math.sin(t*6)),'#ff3b3bdd');
+  poly([[-.3,-.95],[.3,-.95],[.38,-.6],[.22,-.3],[-.22,-.3],[-.38,-.6]],'#a9b4c0','#e8eef3',2);
+  c.fillStyle='#ff2d2d';c.beginPath();c.moveTo(-s*.25,-s*.72);c.lineTo(-s*.06,-s*.66);c.lineTo(-s*.25,-s*.62);c.moveTo(s*.25,-s*.72);c.lineTo(s*.06,-s*.66);c.lineTo(s*.25,-s*.62);c.fill();
+  c.strokeStyle='#ff2d2d';c.lineWidth=2;c.beginPath();c.moveTo(-s*.12,-s*.45);c.quadraticCurveTo(0,-s*.4,s*.12,-s*.45);c.stroke()}
+ else if(b.k==='tytan'){glow(0,0,s*1.5,'#9b5cff44');
+  poly([[-.95,-.2],[-.4,-.45],[.4,-.45],[.95,-.2],[.7,.8],[-.7,.8]],'#d4a72c','#ffe08a',2.5);
+  poly([[-.4,-.4],[.4,-.4],[.3,.7],[-.3,.7]],'#2c3e78',null);
+  c.fillStyle='#7a4fb0';c.beginPath();c.ellipse(0,-s*.68,s*.3,s*.34,0,0,7);c.fill();
+  poly([[-.34,-.75],[0,-1.02],[.34,-.75],[.3,-.55],[.2,-.72],[-.2,-.72],[-.3,-.55]],'#d4a72c','#ffe08a',2);
+  c.fillStyle='#1a0f2a';c.fillRect(-s*.18,-s*.66,s*.12,s*.04);c.fillRect(s*.06,-s*.66,s*.12,s*.04);
+  const gy=-s*.1+Math.sin(t*1.5)*s*.05;c.fillStyle='#d4a72c';rr(c,s*.72,gy-s*.2,s*.34,s*.4,s*.08);c.fill();c.strokeStyle='#ffe08a';c.lineWidth=2;c.stroke();
+  glow(s*.89,gy,s*.32*(1+.15*Math.sin(t*4)),'#b77cffee');c.fillStyle='#7a4fb0';rr(c,-s*1.06,-s*.2,s*.3,s*.38,s*.08);c.fill()}
+ else {glow(0,0,s*1.5,'#6dff3a44');
+  const cw=Math.sin(t*1.6)*s*.05;
+  c.fillStyle='#0c3a17';c.beginPath();c.moveTo(-s*.45,-s*.45);c.quadraticCurveTo(-s*1.05,s*.2,-s*.9+cw,s*.95);c.lineTo(s*.9+cw,s*.95);c.quadraticCurveTo(s*1.05,s*.2,s*.45,-s*.45);c.closePath();c.fill();c.strokeStyle='#6dff3a88';c.lineWidth=2;c.stroke();
+  poly([[-.42,-.4],[.42,-.4],[.36,.55],[-.36,.55]],'#5d666e','#a9b4bd',2);
+  c.fillStyle='#15602a';c.beginPath();c.moveTo(-s*.32,s*.05);c.lineTo(s*.32,s*.05);c.lineTo(s*.42,s*.85);c.lineTo(-s*.42,s*.85);c.closePath();c.fill();
+  c.fillStyle='#2a2f33';c.fillRect(-s*.36,s*.02,s*.72,s*.08);c.fillStyle='#c9a227';c.fillRect(-s*.06,s*.01,s*.12,s*.1);
+  c.fillStyle='#5d666e';c.beginPath();c.ellipse(-s*.48,-s*.36,s*.18,s*.12,-.4,0,7);c.fill();c.beginPath();c.ellipse(s*.48,-s*.36,s*.18,s*.12,.4,0,7);c.fill();
+  c.fillStyle='#0c3a17';c.beginPath();c.moveTo(-s*.42,-s*.42);c.quadraticCurveTo(-s*.45,-s*1.05,0,-s*1.12);c.quadraticCurveTo(s*.45,-s*1.05,s*.42,-s*.42);c.closePath();c.fill();
+  c.fillStyle='#8f9aa3';c.beginPath();c.moveTo(-s*.25,-s*.88);c.lineTo(s*.25,-s*.88);c.lineTo(s*.27,-s*.55);c.lineTo(s*.12,-s*.42);c.lineTo(-s*.12,-s*.42);c.lineTo(-s*.27,-s*.55);c.closePath();c.fill();c.strokeStyle='#cfd6dc';c.lineWidth=1.5;c.stroke();
+  c.fillStyle='#0a0f0c';c.fillRect(-s*.2,-s*.74,s*.14,s*.05);c.fillRect(s*.06,-s*.74,s*.14,s*.05);
+  glow(-s*.13,-s*.715,s*.07,'#6dff3aee');glow(s*.13,-s*.715,s*.07,'#6dff3aee');
+  c.strokeStyle='#0a0f0c';c.lineWidth=1.5;c.beginPath();for(let i=-2;i<=2;i++){c.moveTo(i*s*.045,-s*.58);c.lineTo(i*s*.045,-s*.48)}c.stroke();
+  c.fillStyle='#cfd6dc';for(const [rx,ry] of[[-.22,-.82],[.22,-.82],[-.24,-.6],[.24,-.6]]){c.beginPath();c.arc(rx*s,ry*s,s*.018,0,7);c.fill()}
+  for(const sx of[-1,1]){const hy=s*.25+Math.sin(t*2+sx)*s*.06;c.fillStyle='#5d666e';rr(c,sx*s*.62-s*.1,hy-s*.1,s*.2,s*.2,s*.05);c.fill();glow(sx*s*.62,hy-s*.12,s*.3*(1+.2*Math.sin(t*5+sx)),'#6dff3acc')}}
  if(b.hit>0){c.globalCompositeOperation='lighter';c.globalAlpha=.25;c.fillStyle='#fff';c.beginPath();c.arc(0,0,s*.7,0,7);c.fill()}
  c.restore()}
 
@@ -510,7 +542,7 @@ function renderMap(){if(!S.hero)return show('title');
  $('#mChips').innerHTML=`<span class="chip">Złote medale ${golds}/24</span><span class="chip">Poziom ${lvl()}</span><span class="chip c">${S.cr} kryształów</span><span class="chip">${esc(valOf(S.hero.val).n)}</span>${S.ng?`<span class="chip c">Legenda ${S.ng}</span>`:''}${al.mira?'<span class="chip">Mira</span>':''}${al.bastion?'<span class="chip">Bastion</span>':''}${al.echo?'<span class="chip">Echo</span>':''}`;
  const dn=S.lastDaily===today();
  $('#bDaily').textContent=dn?`Trening reaktora zrobiony dziś. Seria: ${S.streak} ${S.streak===1?'dzień':'dni'}`:`Codzienny trening reaktora: +${30+Math.min(50,S.streak*5)} kryształów`;
- $('#chs').innerHTML=CH.map((ch,ci)=>{const lock=ci*4>S.prog;return `<div class="ch${lock?' lock':''}" style="--a:${ch.a};--b:${ch.b}"><div><div class="pl">Rozdział ${ci+1} · ${ch.pl}</div><h3>${lock?'Zablokowany':ch.n}</h3></div><div class="nodes">${[0,1,2,3].map(m=>{const i=ci*4+m,d=i<S.prog,n=i===S.prog;return `<button data-l="${i}" class="${d?'d':''}${n?' n':''}${m===3?' b':''}" ${i>S.prog?'disabled':''}>${m===3?'Boss':(m+1)}${(S.med||[])[i]?`<i class="md m${S.med[i]}"></i>`:d?' ✓':''}</button>`}).join('')}</div></div>`}).join('');
+ $('#chs').innerHTML=CH.map((ch,ci)=>{const lock=ci*4>S.prog;return `<div class="ch${lock?' lock':''}" style="--a:${ch.a};--b:${ch.b}"><div><div class="pl">Rozdział ${ci+1} · ${ch.pl}</div><h3>${lock?'Zablokowany':ch.n}</h3>${lock?'':`<div class="pl">Boss: ${ch.boss.n}</div>`}</div><div class="nodes">${[0,1,2,3].map(m=>{const i=ci*4+m,d=i<S.prog,n=i===S.prog;return `<button data-l="${i}" class="${d?'d':''}${n?' n':''}${m===3?' b':''}" ${i>S.prog?'disabled':''}>${m===3?'Boss':(m+1)}${(S.med||[])[i]?`<i class="md m${S.med[i]}"></i>`:d?' ✓':''}</button>`}).join('')}</div></div>`}).join('');
  const nx=Math.min(S.prog,23),nc=CH[Math.floor(nx/4)],nm=nx%4;
  $('#bPlay').textContent=S.prog>=24?'Graj: Vorath jeszcze raz':`Graj: ${nc.n}, ${nm===3?'boss':'misja '+(nm+1)}`;
  $('#bArena').disabled=S.prog<4;$('#bArena').textContent=S.prog<4?'Arena: odblokujesz po rozdziale 1':`Arena: walka bez końca (rekord: fala ${S.arena})`;
@@ -569,7 +601,7 @@ function lvlCfg(i){const ng=1+.35*(S.ng||0);if(i<0){const c=Math.min(5,Math.floo
 function startLevel(cfg){show('game');fit();HS=heroStats();const S0=Math.min(W,H*.62);
  G={cfg,t:0,u:clamp(S0/400,.75,1.3),hero:{x:W/2,y:H*.78,tx:W/2,ty:H*.78,hp:HS.max,max:HS.max,conf:50,stress:0,ult:0,rea:50,inv:0,fireT:0,bub:0,bubT:4},
   pb:[],eb:[],en:[],fx:[],tx:[],words:[],wave:0,toSpawn:0,spT:0,waveGap:1.2,boss:null,paused:true,done:false,cr:0,kills:0,
-  tauntT:cfg.i===0?14:rnd(7,11),droneT:0,shake:0,flash:0,flashT:rnd(3,6),winT:0,al:allies(),sil:makeSil(cfg.ch.sil,W,H),usedT:[],goods:[],goodT:rnd(5,8)};
+  tauntT:cfg.i===0?14:rnd(7,11),droneT:0,shake:0,flash:0,flashT:rnd(3,6),winT:0,al:allies(),sil:makeSil(cfg.ch.sil,W,H),usedT:[],goods:[],goodT:rnd(5,8),clone:null,cloneT:6};
  if(cfg.boss){const B=cfg.ch.boss;G.boss={k:B.k,n:B.n,hp:B.hp*1.8*cfg.d,max:B.hp*1.8*cfg.d,pats:B.pats,rate:.8*B.rate/Math.sqrt(cfg.d/(1+cfg.c*.3)),mind:B.mind.slice(),minE:B.min,minT:B.min,
   x:W/2,y:-100,s:Math.min(W,H)*.2,t:0,fT:2.2,pi:0,q:[],stun:0,hit:0,mi:0};G.tauntT=rnd(10,14)}
  cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
@@ -577,7 +609,7 @@ function loop(now){if(cur!=='game'||!G)return;raf=requestAnimationFrame(loop);co
 async function play(i){const cfg=lvlCfg(i);startLevel(cfg);G.paused=true;
  if(!cfg.arena){if(cfg.m===0&&!S.seen['i'+cfg.c+'_'+S.ng]){await story(cfg.ch.intro);S.seen['i'+cfg.c+'_'+S.ng]=1;save()}
   if(cfg.boss)await story(cfg.ch.pre)}
- if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz wybuch.<br><br><b>Szmaragdowy wybuch</b> (limonkowy): gdy pełny, oczyszcza ekran.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
+ if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz wybuch.<br><br><b>Szmaragdowy wybuch</b> (limonkowy): gdy pełny, oczyszcza ekran.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
  if(!G)return;if(cfg.arena)fxT(W/2,H*.4,'Arena','#e4ff5c',1.5);else fxT(W/2,H*.4,cfg.boss?cfg.ch.boss.n:'Misja '+(cfg.m+1),'#e4ff5c',1.6);
  G.paused=false;last=performance.now()}
 function fxT(x,y,txt,col,life=1){if(G)G.tx.push({x,y,txt,col,life,l0:life})}
@@ -589,7 +621,7 @@ function spawnEn(type){const g=G,d=g.cfg.d,u=g.u;const e={type,x:rnd(30,W-30),y:
  else {e.hp=32*d;e.r=15*u;e.dive=rnd(1.2,2.6)}
  e.max=e.hp;g.en.push(e)}
 function eShot(x,y,a,sp){const g=G;sp=sp*1.15*(1+g.cfg.c*.06)*(g.al.mira?.85:1)*g.u;g.eb.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:5*g.u})}
-function aimA(x,y){return Math.atan2(G.hero.y-y,G.hero.x-x)}
+function aimA(x,y){const t=G.clone||G.hero;return Math.atan2(t.y-y,t.x-x)}
 function pattern(p,b){const x=b.x,y=b.y+b.s*.3;
  if(p==='aim'){const a=aimA(x,y);for(const o of[-.18,0,.18])eShot(x,y,a+o,190)}
  else if(p==='fan'){for(let i=0;i<9;i++)eShot(x,y,Math.PI/2+(i-4)*.2,160)}
@@ -602,6 +634,7 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  if(S.hero.val==='dobroc')h.hp=Math.min(h.max,h.hp+dt*1.3);
  if(g.al.bastion&&!h.bub){h.bubT-=dt;if(h.bubT<=0){h.bub=1;fxT(h.x,h.y-60,'Bańka Bastiona','#7ad7ff',.9)}}
  g.shake=Math.max(0,g.shake-dt);
+ g.cloneT-=dt;if(g.clone){g.clone.life-=dt;if(g.clone.life<=0)g.clone=null}else if(g.cloneT<=0&&!g.winT){g.cloneT=11;const sx=h.x<W/2?1:-1;g.clone={x:clamp(h.x+sx*90*g.u,30,W-30),y:h.y-10,life:4};fxT(g.clone.x,g.clone.y-70,'Iluzja!','#f2c94c',.9);boom(g.clone.x,g.clone.y,'#f2c94c',16,120)}
  if(cfg.c===3){g.flashT-=dt;if(g.flashT<=0){g.flash=1;g.flashT=rnd(3,7);snd(80,.4,'sawtooth',.03)}}g.flash=Math.max(0,g.flash-dt*3);
  // fire
  h.fireT-=dt;if(h.fireT<=0){h.fireT=HS.rate*(h.stress>70?1.7:1);const dm=HS.dmg*(.6+.8*h.conf/100),sp=-620;
@@ -688,10 +721,11 @@ function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(r
  for(const e of g.en)drawEn(c,e,g.t);
  if(g.boss&&(g.boss.hp>0||g.winT>1.2))drawBoss(c,g.boss,g.t,h.x);
  c.globalCompositeOperation='lighter';
- for(const p of g.pb){c.fillStyle=p.gold?'#ffd84a':p.ally?'#7ad7ff':SUITS[S.hero.suit].c;c.fillRect(p.x-2,p.y-9,4,18);c.fillStyle='#ffffff99';c.fillRect(p.x-1,p.y-7,2,12)}
+ for(const p of g.pb){const col=p.gold?'#ffd84a':p.ally?'#7ad7ff':SUITS[S.hero.suit].c;c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);c.fillStyle=col;c.beginPath();c.moveTo(0,-12);c.lineTo(3.5,2);c.lineTo(-3.5,2);c.closePath();c.fill();c.fillStyle='#f2c94c';c.fillRect(-5,2,10,2.5);c.fillRect(-1.2,4.5,2.4,5);c.restore()}
  for(const q of g.eb){c.fillStyle="#ff4d6d88";c.beginPath();c.arc(q.x,q.y,q.r*2.2,0,7);c.fill();c.fillStyle="#ffe3e8";c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}
  for(const f of g.fx){c.globalAlpha=Math.min(1,f.life*2);c.fillStyle=f.col;c.fillRect(f.x,f.y,f.r,f.r)}c.globalAlpha=1;
  c.globalCompositeOperation='source-over';
+ if(g.clone)drawHero(c,g.clone.x,g.clone.y,64*g.u,{suit:S.hero.suit,img:heroImg,t:g.t+1,alpha:.35+.15*Math.sin(g.t*10)});
  if(h.hp>0&&!(h.inv>0&&Math.floor(g.t*20)%2)){drawHero(c,h.x,h.y,64*g.u,{suit:S.hero.suit,img:heroImg,t:g.t});
   if(S.hero.val==='lojal'){const a=g.t*2.2;c.fillStyle='#7ad7ff';c.save();c.translate(h.x+Math.cos(a)*40*g.u,h.y-10+Math.sin(a)*14);c.rotate(.785);c.fillRect(-5,-5,10,10);c.restore()}
   if(h.bub){c.strokeStyle='#7ad7ffaa';c.lineWidth=3;c.beginPath();c.arc(h.x,h.y-8,48*g.u,0,7);c.stroke()}}
