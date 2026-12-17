@@ -190,7 +190,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
   <div class="ginfo"><span id="gT"></span><div class="bb" id="gBB"><i id="gB"></i></div></div>
   <div class="warn" id="warn">Stres rośnie! Ręce drżą i strzelasz wolniej. Użyj Reaktora spokoju.</div>
   <div class="acts">
-    <button class="rb" id="bUlt"><span>Szmaragdowy<br>wybuch</span></button>
+    <button class="rb" id="bUlt"><span>Multi-<br>cios</span></button>
     <button class="rb" id="bRea"><span>Reaktor<br>spokoju</span></button>
   </div>
 </section>
@@ -213,7 +213,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- DATA ---------- */
 const SUITS=[{n:'Szmaragd i złoto',c:'#2bff9a',d:'#0b5a38'},{n:'Noc',c:'#7ad7ff',d:'#103556'},{n:'Płomień',c:'#ffb347',d:'#6b360c'},{n:'Fiolet',c:'#c99bff',d:'#3d1f6b'}];
 const VALUES=[
- {id:'odwaga',n:'Odwaga',d:'Szmaragdowy wybuch zadaje +60% obrażeń.',q:'Odwaga to nie brak strachu. To działanie mimo strachu.'},
+ {id:'odwaga',n:'Odwaga',d:'Multicios klonów zadaje +60% obrażeń.',q:'Odwaga to nie brak strachu. To działanie mimo strachu.'},
  {id:'spryt',n:'Spryt',d:'Dwie słabsze wiązki boczne trafiają wrogów z boku.',q:'Najpierw myślę, potem działam. To moja supermoc.'},
  {id:'lojal',n:'Lojalność',d:'Dron-towarzysz strzela razem z tobą.',q:'Nie walczę sam. Moi ludzie są ze mną.'},
  {id:'dobroc',n:'Dobroć',d:'W trakcie walki powoli leczysz rany.',q:'Dobroć dla innych i dla siebie daje siłę.'}];
@@ -609,7 +609,7 @@ function loop(now){if(cur!=='game'||!G)return;raf=requestAnimationFrame(loop);co
 async function play(i){const cfg=lvlCfg(i);startLevel(cfg);G.paused=true;
  if(!cfg.arena){if(cfg.m===0&&!S.seen['i'+cfg.c+'_'+S.ng]){await story(cfg.ch.intro);S.seen['i'+cfg.c+'_'+S.ng]=1;save()}
   if(cfg.boss)await story(cfg.ch.pre)}
- if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz wybuch.<br><br><b>Szmaragdowy wybuch</b> (limonkowy): gdy pełny, oczyszcza ekran.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
+ if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz multicios.<br><br><b>Multicios</b> (limonkowy): gdy pełny, twoje klony pojawiają się na całym ekranie i jednocześnie atakują wszystkich wrogów.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
  if(!G)return;if(cfg.arena)fxT(W/2,H*.4,'Arena','#e4ff5c',1.5);else fxT(W/2,H*.4,cfg.boss?cfg.ch.boss.n:'Misja '+(cfg.m+1),'#e4ff5c',1.6);
  G.paused=false;last=performance.now()}
 function fxT(x,y,txt,col,life=1){if(G)G.tx.push({x,y,txt,col,life,l0:life})}
@@ -639,6 +639,7 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  // fire
  h.fireT-=dt;if(h.fireT<=0){h.fireT=HS.rate*(h.stress>70?1.7:1);const dm=HS.dmg*(.6+.8*h.conf/100),sp=-620;
   const angs=S.hero.val==='spryt'?[-.22,0,.22]:[0];for(const a of angs){const gold=g.al.echo&&Math.random()<.2;g.pb.push({x:h.x,y:h.y-30*g.u,vx:Math.sin(a)*-sp,vy:sp*Math.cos(a),d:dm*(gold?2:1)*(S.hero.val==='spryt'?(a?.3:.85):1),gold})}}
+ updMulti(dt);
  if(S.hero.val==='lojal'){g.droneT-=dt;if(g.droneT<=0){g.droneT=.5;const a=g.t*2.2;g.pb.push({x:h.x+Math.cos(a)*40*g.u,y:h.y-10+Math.sin(a)*14,vx:0,vy:-560,d:HS.dmg*.55,ally:1})}}
  // spawn
  if(!g.boss){if(g.toSpawn>0){g.spT-=dt;if(g.spT<=0){g.spT=Math.max(.28,.6-cfg.c*.06-(cfg.arena?g.wave*.02:0));g.toSpawn--;spawnEn(pick(cfg.ch.en))}}
@@ -685,7 +686,7 @@ function hurt(n){const g=G,h=g.hero;if(h.inv>0||g.done||g.winT)return;
 async function tauntEv(w){const g=G,h=g.hero;g.paused=true;const T=TAUNTS[w.i];const o=shuf([{x:T.s,k:'s'},{x:T.b,k:'b'},{x:T.a,k:'a'}]);
  const k=await ask({who:'Cień Szyderstwa',title:`<span class="quote">„${esc(T.t)}”</span>`,text:'Słowa lecą prosto w ciebie. Co z nimi zrobisz?',opts:o.map(x=>x.x),vill:1});const ch=o[k].k;if(G!==g)return;
  if(ch==='s'){h.conf=Math.min(100,h.conf+15);h.ult=Math.min(100,h.ult+30);boom(h.x,h.y-50,'#7ad7ff',30,200);fxT(h.x,h.y-80,'Tarcza!','#7ad7ff',1.2);snd(880,.3,'triangle',.05);
-  if(!S.shields.includes(w.i)){S.shields.push(w.i);save();await ask({title:'Tarcza wewnętrzna!',text:`Słowa odbiły się od tarczy i zamieniły w moc: <b>+pewność siebie, +wybuch</b>.<div class="les" style="margin-top:12px">${esc(T.w)}</div><p class="mut" style="margin-top:10px;font-size:14px">Nowe zdanie trafiło do twojego dziennika.</p>`,opts:['Walczę dalej']})}}
+  if(!S.shields.includes(w.i)){S.shields.push(w.i);save();await ask({title:'Tarcza wewnętrzna!',text:`Słowa odbiły się od tarczy i zamieniły w moc: <b>+pewność siebie, +multicios</b>.<div class="les" style="margin-top:12px">${esc(T.w)}</div><p class="mut" style="margin-top:10px;font-size:14px">Nowe zdanie trafiło do twojego dziennika.</p>`,opts:['Walczę dalej']})}}
  else if(ch==='b'){h.conf=Math.max(0,h.conf-15);h.stress=Math.min(100,h.stress+20);
   await ask({title:'Ała. To zabolało.',text:`Uwierzyłeś w cudze słowa i straciłeś trochę pewności siebie. To normalne, każdemu się zdarza. Następnym razem spróbuj zatrzymać je na tarczy.<div class="les" style="margin-top:12px">Tarcza: „${esc(T.s)}”</div>`,opts:['Rozumiem']})}
  else{h.stress=Math.min(100,h.stress+12);
@@ -700,11 +701,20 @@ async function mindEv(){const g=G,b=g.boss;g.paused=true;const tag=g.cfg.ch.mind
 async function useRea(){const g=G;if(!g||g.paused||g.done||g.hero.rea<100)return;g.paused=true;const sc=await breathe(3,1,true);if(G!==g)return;const h=g.hero;h.rea=0;
  const q=sc>.75?1:sc>.4?.6:.3;h.stress=Math.round(h.stress*(1-q));h.conf=Math.min(100,h.conf+12*q);h.ult=Math.min(100,h.ult+50*q);h.hp=Math.min(h.max,h.hp+12*q);
  fxT(h.x,h.y-70,q===1?'Pełny spokój!':q>.5?'Spokojniej':'Mały oddech','#7ad7ff',1.2);boom(h.x,h.y,'#7ad7ff',24,160);g.paused=false;last=performance.now()}
-function useUlt(){const g=G;if(!g||g.paused||g.done||g.hero.ult<100)return;const h=g.hero;h.ult=0;const m=S.hero.val==='odwaga'?1.6:1;
- g.flash=1;g.shake=.5;vib([40,30,80]);snd(70,.8,'sawtooth',.07);g.eb=[];
- for(const e of g.en){e.hp-=140*m*g.cfg.d*.6;if(e.hp<=0){e.dead=1;kill(e)}}
- if(g.boss&&g.boss.hp>0){g.boss.hp-=g.boss.max*.09*m;g.boss.hit=.3}
- for(let i=0;i<5;i++)boom(rnd(0,W),rnd(0,H*.6),'#e4ff5c',16,240);fxT(W/2,H*.45,'Szmaragdowy wybuch!','#e4ff5c',1.3);g.en=g.en.filter(e=>!e.dead)}
+function useUlt(){const g=G;if(!g||g.paused||g.done||g.hero.ult<100||g.multi)return;const h=g.hero;h.ult=0;
+ const cl=[],n=W>500?12:9,cols=3;for(let i=0;i<n;i++){const r=Math.floor(i/cols),cc=i%cols;cl.push({x:W*(.18+cc*.32)+rnd(-20,20),y:H*(.42+r*.42/Math.ceil(n/cols))+rnd(-15,15),d:i*.05,fired:0})}
+ g.multi={t:0,cl,hit:0};g.eb=[];vib([30,20,30,20,60]);snd(520,.3,'triangle',.05);fxT(W/2,H*.38,'Multicios!','#f2c94c',1.4)}
+function updMulti(dt){const g=G,m=g.multi;if(!m)return;m.t+=dt;g.eb=[];
+ for(const k of m.cl){if(!k.fired&&m.t>.35+k.d){k.fired=1;const tg=[...g.en.filter(e=>!e.dead),...(g.boss&&g.boss.hp>0?[g.boss]:[])];const T=tg.length?pick(tg):{x:rnd(0,W),y:rnd(0,H*.4)};k.tx=T.x;k.ty=T.y;snd(700+Math.random()*400,.08,'triangle',.03)}}
+ if(!m.hit&&m.t>.85){m.hit=1;const mul=S.hero.val==='odwaga'?1.6:1;g.flash=1;g.shake=.5;snd(70,.8,'sawtooth',.07);
+  for(const e of g.en){e.hp-=140*mul*g.cfg.d*.6;if(e.hp<=0){e.dead=1;kill(e)}}g.en=g.en.filter(e=>!e.dead);
+  if(g.boss&&g.boss.hp>0){g.boss.hp-=g.boss.max*.09*mul;g.boss.hit=.3}
+  for(const k of m.cl)if(k.tx!=null)boom(k.tx,k.ty,'#f2c94c',10,200)}
+ if(m.t>1.7)g.multi=null}
+function drawMulti(c){const g=G,m=g.multi;if(!m)return;
+ for(const k of m.cl){const a=Math.min(1,Math.max(0,(m.t-k.d)/.25))*(m.t>1.3?Math.max(0,(1.7-m.t)/.4):1);if(a<=0)continue;
+  drawHero(c,k.x,k.y,52*g.u,{suit:S.hero.suit,img:heroImg,t:g.t+k.d*9,alpha:a*.85});
+  if(k.fired&&m.t<.95){const p=Math.min(1,(m.t-.35-k.d)/.45);if(p>0){const x=k.x+(k.tx-k.x)*p,y=k.y-30+(k.ty-k.y+30)*p;c.save();c.translate(x,y);c.rotate(Math.atan2(k.ty-k.y,k.tx-k.x)+Math.PI/2);c.globalCompositeOperation='lighter';c.fillStyle='#f2c94c';c.beginPath();c.moveTo(0,-16);c.lineTo(5,3);c.lineTo(-5,3);c.closePath();c.fill();c.fillStyle='#f2c94c55';c.fillRect(-2,3,4,26);c.restore()}}}}
 $('#bRea').onclick=useRea;$('#bUlt').onclick=useUlt;
 $('#bPause').onclick=async()=>{const g=G;if(!g||g.paused||g.done)return;g.paused=true;
  const k=await ask({title:'Pauza',text:'Bohater czeka. Możesz odetchnąć.',opts:['Wznów','Wróć na mapę',S.mute?'Włącz dźwięk':'Wycisz dźwięk']});
@@ -725,6 +735,7 @@ function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(r
  for(const q of g.eb){c.fillStyle="#ff4d6d88";c.beginPath();c.arc(q.x,q.y,q.r*2.2,0,7);c.fill();c.fillStyle="#ffe3e8";c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}
  for(const f of g.fx){c.globalAlpha=Math.min(1,f.life*2);c.fillStyle=f.col;c.fillRect(f.x,f.y,f.r,f.r)}c.globalAlpha=1;
  c.globalCompositeOperation='source-over';
+ drawMulti(c);
  if(g.clone)drawHero(c,g.clone.x,g.clone.y,64*g.u,{suit:S.hero.suit,img:heroImg,t:g.t+1,alpha:.35+.15*Math.sin(g.t*10)});
  if(h.hp>0&&!(h.inv>0&&Math.floor(g.t*20)%2)){drawHero(c,h.x,h.y,64*g.u,{suit:S.hero.suit,img:heroImg,t:g.t});
   if(S.hero.val==='lojal'){const a=g.t*2.2;c.fillStyle='#7ad7ff';c.save();c.translate(h.x+Math.cos(a)*40*g.u,h.y-10+Math.sin(a)*14);c.rotate(.785);c.fillRect(-5,-5,10,10);c.restore()}
