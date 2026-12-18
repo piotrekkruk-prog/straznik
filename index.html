@@ -174,7 +174,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
     <button id="bArena">Arena: walka bez końca</button>
     <button id="bCode">Kod zapisu: przenieś grę na inny telefon</button>
     <div class="row"><button id="bEdit">Edytuj bohatera</button><button id="bSnd">Dźwięk: wł.</button></div>
-    <details class="mut" style="font-size:13px;text-align:center"><summary>Wersja 9 · tajna broń bossów</summary><div id="dbg" style="text-align:left;margin-top:6px"></div></details>
+    <details class="mut" style="font-size:13px;text-align:center"><summary>Wersja 10 · nowe tajne bronie</summary><div id="dbg" style="text-align:left;margin-top:6px"></div></details>
   </div>
 </section>
 
@@ -286,35 +286,35 @@ const RIVAL=['Ciesz się zwycięstwem na całego. Radość po wygranej to paliwo
 const GROW=['Porażka to nie koniec. To dane treningowe: teraz wiesz, jak walczy wróg.','Najlepsi bohaterowie przegrywali wiele razy. Różnica? Zawsze wracali.','Twój mózg właśnie się uczy. Każda próba buduje nowe połączenia.','Nie przegrałeś. Zrobiłeś rozpoznanie terenu.','Upadek bohatera to tylko przerwa przed powrotem.'];
 const CH=[
  {n:'Pierwszy sygnał',pl:'Miasto o zmierzchu',bg:['#0b2c1d','#020805'],a:'#0f3a26',b:'#071a10',sil:'city',en:['dron','dron','zyg'],mind:'g',
-  boss:{sw:[['nova','Wstrząs ziemi']],k:'najemnik',n:'Łamignat, najemnik Voratha',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
+  boss:{sw:[['charge','Szarża','Uskakuj w bok!']],k:'najemnik',n:'Łamignat, najemnik Voratha',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
   intro:[['N','Nad miastem otwiera się zielony portal. To znak Voratha, Żelaznego Władcy w zielonym płaszczu, czarnoksiężnika, który chce zgasić w ludziach wiarę w siebie.'],['V','Mali ludzie. Wystarczy, że powiem im, jacy są słabi. Sami w to uwierzą.'],['N','{name}, jesteś Strażnikiem, mistrzem iluzji w zielono-złotym płaszczu. Umiesz tworzyć swoje klony i rzucać sztyletami światła. Ale twoja prawdziwa moc nie bierze się z wyglądu ani z mięśni. Bierze się z tego, co cenisz: {val}.']],
   pre:[['V','Mój najemnik Łamignat zmiażdży cię, zanim zdążysz się zawstydzić.'],['N','Łamignat to tylko pięści i krzyk. Pierwszy z sześciu wrogów, każdy kolejny będzie silniejszy.']],
   les:{t:'Moc z wartości',x:'Twoja siła pochodzi z tego, kim jesteś i co robisz, a nie z tego, jak wyglądasz. Wygląd to kostium. Wartości to reaktor, który go zasila.'}},
  {n:'Las szeptów',pl:'Mroczny las pełen cieni',bg:['#062a1a','#010a05'],a:'#0b3321',b:'#04140b',sil:'forest',en:['dron','cien','zyg','cien'],mind:'g',
-  boss:{sw:[['clones3','Lustro iluzji']],k:'czarodziejka',n:'Szeptucha, czarodziejka iluzji',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
+  boss:{sw:[['decoys','Lustro iluzji','Która jest prawdziwa?']],k:'czarodziejka',n:'Szeptucha, czarodziejka iluzji',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
   intro:[['Mira','Jestem Mira. Nie mówię dużo, ale słyszę wszystko. Cienie w tym lesie rzucają słowami.'],['Mira','Słowa nie mają mocy, dopóki w nie nie uwierzysz. Postaw tarczę wewnętrzną: zanim słowo w ciebie trafi, zdecyduj, czy to prawda.']],
   pre:[['V','Szeptucha zna każde słowo, które cię kiedyś zabolało. Jej iluzje wyglądają jak prawda.'],['Mira','Ty też znasz iluzje. Tylko twoje służą dobru.']],
   les:{t:'Tarcza wewnętrzna',x:'Głupi żart albo docinek to cudza opinia, nie fakt. Możesz go zatrzymać na tarczy: „To mówi więcej o nim niż o mnie”. Nie musisz odpowiadać atakiem i nie musisz w to wierzyć.'},
   ally:['Mira','Od teraz lecę z tobą. Moje zakłócacze spowalniają pociski wroga.']},
  {n:'Labirynt luster',pl:'Korytarze z krzywych zwierciadeł',bg:['#141f3a','#04060d'],a:'#1b2a4a',b:'#070b16',sil:'mirror',en:['zyg','panc','dron','cien'],mind:'cmp',
-  boss:{sw:[['sides','Pułapka luster']],k:'lustro',n:'Lustrzany Bliźniak',hp:1100,pats:['aim','spiral','fan'],rate:1.5,mind:[.66,.33],min:7},
+  boss:{sw:[['mirror','Odwrócony świat','Spokojnie, mózg się przestawi']],k:'lustro',n:'Lustrzany Bliźniak',hp:1100,pats:['aim','spiral','fan'],rate:1.5,mind:[.66,.33],min:7},
   intro:[['N','Każde lustro pokazuje cię trochę inaczej: za grubo, za wysokie czoło, za dziwnie. Lustra Voratha kłamią. Pokazują tylko to, czego się boisz.'],['Mira','Nie patrz w odbicia. Patrz na to, co robisz.']],
   pre:[['?','Spójrz na mnie. Jestem tobą, tylko lepszym. No dalej, porównaj się!']],
   les:{t:'Koniec porównań',x:'Porównujesz swoje „od środka” z cudzym „z zewnątrz”. To nieuczciwa walka. Jedyne uczciwe porównanie: ja dziś i ja wczoraj. Ciało nosi cię, gra, biega i przytula. Jest twoim kombinezonem, nie twoją oceną.'}},
  {n:'Burza w głowie',pl:'Szczyt, nad którym szaleje burza',bg:['#1b2b25','#050807'],a:'#1d3229',b:'#08110d',sil:'storm',en:['dron','zyg','panc','zyg'],mind:'st',
-  boss:{sw:[['beams','Burza laserów']],k:'robot',n:'Burzotron, maszyna paniki',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{sw:[['emp','Przeciążenie','Unikaj laserów!']],k:'robot',n:'Burzotron, maszyna paniki',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Bastion','Jestem Bastion. Duży i spokojny. Wiesz, czemu burza mnie nie przewraca? Bo oddycham.'],['Bastion','Wdech na cztery. Zatrzymaj na cztery. Wydech na cztery. Zatrzymaj na cztery. To oddech pudełkowy. Ciało się uspokaja, a głowa idzie za nim.'],['N','W tym rozdziale stres rośnie szybciej. Używaj Reaktora spokoju.']],
   pre:[['V','Burzotron to maszyna, którą zbudowałem z ludzkiej paniki. Zobaczymy, jak strzelasz z drżącymi rękami.'],['Bastion','Najpierw oddech. Potem walka.']],
   les:{t:'Reaktor spokoju',x:'Stres to energia. Gdy jest jej za dużo, ręce drżą, a myśli pędzą. Oddech pudełkowy to przycisk, który masz zawsze przy sobie: w szkole, przed klasówką, po przykrym tekście.'},
   ally:['Bastion','Idę z tobą. Co kilka chwil postawię wokół ciebie bańkę, która zatrzyma jeden cios.']},
  {n:'Zamek samotności',pl:'Lodowa twierdza na krańcu świata',bg:['#0f1c27','#030609'],a:'#13263a',b:'#050a10',sil:'castle',en:['cien','panc','dron','cien'],mind:'sad',
-  boss:{sw:[['orb','Pięść Pustki']],k:'tytan',n:'Tytan Pustki',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{sw:[['hole','Czarna dziura','Ciągnij w drugą stronę!']],k:'tytan',n:'Tytan Pustki',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Echo','Jestem Echo. Mówią, że jestem dziwny, bo widzę wzory i pamiętam każdy szczegół. Kiedyś zamknąłem się tutaj sam.'],['Echo','Smutek mnie tu zamknął. Ale smutek to nie wróg. Wrogiem jest to, że nikomu o nim nie mówiłem.']],
   pre:[['V','Tytan Pustki chce wymazać każdą przyjaźń we wszechświecie. Każdy bohater w końcu zostaje sam.'],['Mira','Nie on.'],['Bastion','Nie dzisiaj.']],
   les:{t:'Smutek i odrzucenie',x:'Smutek po odrzuceniu jest normalny. Znaczy, że zależy ci na ludziach. Nie musisz go ukrywać. Powiedz komuś zaufanemu. Wystarczy kilku dobrych przyjaciół, nie wszyscy.'},
   ally:['Echo','Dołączam. Widzę słabe punkty wrogów, więc twoje strzały czasem trafią podwójnie.']},
  {n:'Dzień Zagłady',pl:'Serce zielonego portalu',bg:['#1d3a10','#040a02'],a:'#24461a',b:'#081405',sil:'doom',en:['dron','zyg','panc','cien'],mind:'all',
-  boss:{sw:[['beams','Zielone pioruny'],['orb','Kula zagłady'],['nova','Dzień Zagłady']],k:'vorath',n:'Vorath, Żelazny Władca',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
+  boss:{sw:[['bots','Żelazne sobowtóry','Trzy żelazne roboty!'],['runes','Runy zagłady','Uciekaj z kręgów!'],['shield','Tarcza Władcy','Zbij 3 kryształy tarczy!']],k:'vorath',n:'Vorath, Żelazny Władca',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
   intro:[['V','Przeszedłeś przez lustra i burze. Ale ja jestem wszystkimi twoimi wątpliwościami naraz.'],['Mira','Jesteśmy z tobą.'],['Bastion','Oddychaj.'],['Echo','Widzę jego wzór. Da się go pokonać.']],
   pre:[['V','Spójrz na siebie. Myślisz, że ktoś taki jak ty może mnie zatrzymać?'],['@','Tak. Bo nie walczę wyglądem. Walczę tym, kim jestem.']],
   les:{t:'Prawdziwe zwycięstwo',x:'Wygrałeś nie dlatego, że nigdy nie upadłeś. Wygrałeś, bo za każdym razem wstawałeś, oddychałeś i wybierałeś swoje wartości. Ta moc zostaje z tobą także poza grą.'}}];
@@ -433,7 +433,9 @@ function drawHero(c,x,y,s,o){const su=SUITS[o.suit||0],gd='#f2c94c';c.save();c.t
  c.fillStyle=su.c;c.beginPath();c.moveTo(0,hy-hr*1.22);c.lineTo(hr*.12,hy-hr*1.05);c.lineTo(0,hy-hr*.92);c.lineTo(-hr*.12,hy-hr*1.05);c.closePath();c.fill();
  c.restore()}
 function drawEn(c,e,t){c.save();c.translate(e.x,e.y);const r=e.r;
- if(e.type==='dron'){c.fillStyle='#0c2a1c';c.strokeStyle='#2bff9a';c.lineWidth=2;c.beginPath();for(let i=0;i<6;i++){const a=i*1.047+.52;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.stroke();
+ if(e.type==='zelazny'){c.fillStyle='#0c3a17';c.beginPath();c.arc(0,0,r*1.1,Math.PI,0);c.lineTo(r*1.1,r*.9);c.lineTo(-r*1.1,r*.9);c.fill();c.fillStyle='#8f9aa3';rr(c,-r*.55,-r*.6,r*1.1,r*1.1,r*.2);c.fill();c.fillStyle='#6dff3a';c.fillRect(-r*.4,-r*.25,r*.3,r*.12);c.fillRect(r*.1,-r*.25,r*.3,r*.12)}
+ else if(e.type==='krysztal'){c.rotate(t*2);c.fillStyle='#7ad7ffcc';c.strokeStyle='#e8fbff';c.lineWidth=2;c.beginPath();c.moveTo(0,-r*1.3);c.lineTo(r*.7,0);c.lineTo(0,r*1.3);c.lineTo(-r*.7,0);c.closePath();c.fill();c.stroke()}
+ else if(e.type==='dron'){c.fillStyle='#0c2a1c';c.strokeStyle='#2bff9a';c.lineWidth=2;c.beginPath();for(let i=0;i<6;i++){const a=i*1.047+.52;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.stroke();
   c.strokeStyle='#2bff9a88';c.beginPath();c.arc(0,0,r*1.35,t*6,t*6+1);c.stroke();c.beginPath();c.arc(0,0,r*1.35,t*6+3.14,t*6+4.14);c.stroke();
   c.fillStyle='#e4ff5c';c.beginPath();c.arc(0,r*.1,r*.32,0,7);c.fill()}
  else if(e.type==='zyg'){c.fillStyle='#0f2420';c.strokeStyle='#7affc8';c.lineWidth=2;c.beginPath();c.moveTo(0,r*1.2);c.lineTo(r,-r*.8);c.lineTo(0,-r*.3);c.lineTo(-r,-r*.8);c.closePath();c.fill();c.stroke();c.fillStyle='#7affc8';c.fillRect(-2,0,4,6)}
@@ -606,7 +608,7 @@ function startLevel(cfg){show('game');fit();HS=heroStats();const S0=Math.min(W,H
   pb:[],eb:[],en:[],fx:[],tx:[],words:[],wave:0,toSpawn:0,spT:0,waveGap:1.2,boss:null,paused:true,done:false,cr:0,kills:0,
   tauntT:cfg.i===0?14:rnd(7,11),droneT:0,shake:0,flash:0,flashT:rnd(3,6),winT:0,al:allies(),sil:makeSil(cfg.ch.sil,W,H),usedT:[],goods:[],goodT:rnd(5,8),clone:null,cloneT:6};
  if(cfg.boss){const B=cfg.ch.boss;G.boss={k:B.k,n:B.n,hp:B.hp*1.8*cfg.d,max:B.hp*1.8*cfg.d,pats:B.pats,rate:.8*B.rate/Math.sqrt(cfg.d/(1+cfg.c*.3)),mind:B.mind.slice(),minE:B.min,minT:B.min,
-  x:W/2,y:-100,s:Math.min(W,H)*.2,t:0,fT:2.2,pi:0,q:[],stun:0,hit:0,mi:0,sw:B.sw.map((w,i)=>({k:w[0],n:w[1],at:B.sw.length>1?[.6,.35,.15][i]:.25}))};G.tauntT=rnd(10,14)}
+  x:W/2,y:-100,s:Math.min(W,H)*.2,t:0,fT:2.2,pi:0,q:[],stun:0,hit:0,mi:0,sw:B.sw.map((w,i)=>({k:w[0],n:w[1],h:w[2],at:B.sw.length>1?[.6,.35,.15][i]:.25}))};G.tauntT=rnd(10,14)}
  cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
 function loop(now){if(cur!=='game'||!G)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!G.paused&&!G.done)upd(dt);else if(G.done&&G.winT===0)updFx(dt);if(G)draw()}
 let lastPlay=0;
@@ -614,7 +616,7 @@ function logEv(t){S.log=(S.log||[]).slice(-14);const d=new Date();S.log.push(d.g
 async function play(i,src){const now=Date.now();if(now-lastPlay<1500)return;lastPlay=now;logEv('start '+(i<0?'arena':'misja '+(i+1))+(src?' ('+src+')':''));const cfg=lvlCfg(i);startLevel(cfg);G.paused=true;
  if(!cfg.arena){if(cfg.m===0&&!S.seen['i'+cfg.c+'_'+S.ng]){await story(cfg.ch.intro);S.seen['i'+cfg.c+'_'+S.ng]=1;save()}
   if(cfg.boss)await story(cfg.ch.pre)}
- if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz multicios.<br><br><b>Multicios</b> (limonkowy): gdy pełny, twoje klony pojawiają się na całym ekranie i jednocześnie atakują wszystkich wrogów.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Każdy boss ma <b>tajną broń</b>. Gdy jest bliski porażki, zaświeci się na czerwono i jej użyje. Wtedy uciekaj z czerwonych pasów i od fioletowej kuli.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
+ if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz multicios.<br><br><b>Multicios</b> (limonkowy): gdy pełny, twoje klony pojawiają się na całym ekranie i jednocześnie atakują wszystkich wrogów.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Każdy boss ma <b>tajną broń</b>. Gdy jest bliski porażki, zaświeci się na czerwono i jej użyje. Każda broń działa inaczej: szarża, iluzje, odwrócone ruchy, czarna dziura… Czytaj podpowiedź na ekranie.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
  if(!G)return;if(cfg.arena)fxT(W/2,H*.4,'Arena','#e4ff5c',1.5);else fxT(W/2,H*.4,cfg.boss?cfg.ch.boss.n:'Misja '+(cfg.m+1),'#e4ff5c',1.6);
  G.paused=false;last=performance.now()}
 function fxT(x,y,txt,col,life=1){if(G)G.tx.push({x,y,txt,col,life,l0:life})}
@@ -623,6 +625,8 @@ function spawnEn(type){const g=G,d=g.cfg.d,u=g.u;const e={type,x:rnd(30,W-30),y:
  if(type==='dron'){e.hp=40*d;e.ty=rnd(H*.1,H*.38);e.r=17*u}
  else if(type==='zyg'){e.hp=26*d;e.bx=clamp(e.x,W*.25,W*.75);e.r=14*u}
  else if(type==='panc'){e.hp=125*d;e.ty=rnd(H*.1,H*.26);e.r=24*u}
+ else if(type==='zelazny'){e.hp=110*d;e.r=20*u;e.ty=rnd(H*.12,H*.3)}
+ else if(type==='krysztal'){e.hp=70*d;e.r=16*u;e.ph=0}
  else {e.hp=32*d;e.r=15*u;e.dive=rnd(1.2,2.6)}
  e.max=e.hp;g.en.push(e)}
 function eShot(x,y,a,sp){const g=G;sp=sp*1.15*(1+g.cfg.c*.06)*(g.al.mira?.85:1)*g.u;g.eb.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:5*g.u})}
@@ -632,15 +636,27 @@ function pattern(p,b){const x=b.x,y=b.y+b.s*.3;
  else if(p==='fan'){for(let i=0;i<9;i++)eShot(x,y,Math.PI/2+(i-4)*.2,160)}
  else if(p==='ring'){const o=rnd(0,1);for(let i=0;i<16;i++)eShot(x,y,o+i*.3927,140)}
  else if(p==='spiral'){for(let k=0;k<18;k++)b.q.push({at:b.t+k*.07,a:k*.55+b.t})}}
-function secret(b,k){const g=G,d=Math.min(2.2,g.cfg.d);
- if(k==='nova'){for(let r=0;r<3;r++)for(let i=0;i<22;i++)b.q.push({at:b.t+r*.45,a:i*.2856+r*.14,sp:130+r*25})}
- else if(k==='clones3'){for(const xx of[.2,.5,.8])for(let r=0;r<3;r++)for(let i=0;i<7;i++)b.q.push({at:b.t+r*.5,x:W*xx,y:H*.2,a:Math.PI/2+(i-3)*.22,sp:150});boom(W*.2,H*.2,'#ff4fd8',20,160);boom(W*.8,H*.2,'#ff4fd8',20,160)}
- else if(k==='sides'){for(let i=0;i<14;i++){const L=i%2===0;b.q.push({at:b.t+i*.12,x:L?5:W-5,y:H*(.35+Math.random()*.5),aim:1,sp:210})}}
- else if(k==='beams'){g.beams=g.beams||[];const n=W>500?5:4;for(let i=0;i<n;i++)g.beams.push({x:(i+.5)*W/n+rnd(-15,15),w:W/n*.55,t:-i*.35});g.beams.push({x:g.hero.x,w:W*.16,t:-.2})}
- else if(k==='orb'){g.eb.push({x:b.x,y:b.y+b.s*.4,vx:0,vy:60,r:18*g.u,home:1,life:3.2});}
- g.shake=.4}
+function secret(b,k){const g=G,h=g.hero;g.shake=.4;
+ if(k==='charge'){b.charge={n:3,ph:0,t:0,tx:h.x}}
+ else if(k==='decoys'){b.decoys=[];for(let i=0;i<4;i++)b.decoys.push({ph:i*1.57+.8,fT:rnd(1,2)});b.decT=10;boom(b.x,b.y,'#ff4fd8',40,240)}
+ else if(k==='mirror'){g.invert=7}
+ else if(k==='emp'){g.jam=4.5;g.beams=g.beams||[];const n=W>500?5:4;for(let i=0;i<n;i++)g.beams.push({x:(i+.5)*W/n+rnd(-15,15),w:W/n*.5,t:-i*.5});g.beams.push({x:h.x,w:W*.18,t:-.3})}
+ else if(k==='hole'){g.hole={x:rnd(W*.25,W*.75),y:H*.55,t:0,dur:7}}
+ else if(k==='bots'){for(let i=0;i<3;i++){spawnEn('zelazny');const e=G.en[G.en.length-1];e.x=W*(.2+i*.3);e.y=b.y}}
+ else if(k==='runes'){g.runes=[];for(let i=0;i<7;i++)g.runes.push({x:i<2?clamp(h.x+rnd(-40,40),30,W-30):rnd(30,W-30),y:i<2?clamp(h.y+rnd(-40,40),H*.35,H-40):rnd(H*.38,H-50),r:52*g.u,t:-i*.45})}
+ else if(k==='shield'){b.shield=1;for(let i=0;i<3;i++){spawnEn('krysztal');const e=G.en[G.en.length-1];e.ph=i*2.094}}}
+function updSecret(dt){const g=G,h=g.hero,b=g.boss;
+ if(g.invert>0)g.invert-=dt;if(g.jam>0)g.jam-=dt;
+ if(g.hole){const o=g.hole;o.t+=dt;const dx=o.x-h.x,dy=o.y-h.y,dd=Math.hypot(dx,dy)||1,pw=Math.min(1,o.t)*Math.min(1,(o.dur-o.t)*2)*240*g.u;h.x+=dx/dd*pw*dt;h.y+=dy/dd*pw*dt;h.tx+=dx/dd*pw*dt*.6;h.ty+=dy/dd*pw*dt*.6;if(dd<34*g.u)hurt(16+g.cfg.c*2);if(o.t>o.dur)g.hole=null}
+ if(g.runes){for(const r of g.runes){r.t+=dt;if(r.t>1.3&&!r.boom){r.boom=1;boom(r.x,r.y,'#6dff3a',26,220);snd(90,.3,'sawtooth',.05);if(Math.hypot(h.x-r.x,h.y-r.y)<r.r)hurt(22)}}g.runes=g.runes.filter(r=>r.t<1.7);if(!g.runes.length)g.runes=null}
+ if(b&&b.decoys){b.decT-=dt;for(const d of b.decoys){d.ph+=dt*.9;d.x=W/2+Math.cos(d.ph)*W*.32;d.y=H*.24+Math.sin(d.ph*1.7)*H*.07;d.fT-=dt;if(d.fT<=0){d.fT=rnd(1.6,2.6);eShot(d.x,d.y+b.s*.2,aimA(d.x,d.y),150)}}if(b.decT<=0||!b.decoys.length){b.decoys=null;fxT(W/2,H*.45,'Iluzje znikają','#ff7ae6',1)}}
+ if(b&&b.shield&&!g.en.some(e=>e.type==='krysztal')){b.shield=0;fxT(b.x,b.y+b.s,'Tarcza rozbita!','#e4ff5c',1.4);boom(b.x,b.y,'#e4ff5c',40,260);b.stun=2}}
+function updCharge(b,dt){const C=b.charge,h=G.hero;C.t+=dt;
+ if(C.ph===0){C.tx=h.x;b.x+=(C.tx-b.x)*Math.min(1,dt*6);if(C.t>.8){C.ph=1;C.t=0;snd(70,.4,'sawtooth',.06)}}
+ else if(C.ph===1){b.y+=900*G.u*dt;if(Math.hypot(b.x-h.x,b.y-h.y)<b.s*.7)hurt(24);if(b.y>H-60){C.ph=2;C.t=0;G.shake=.6;boom(b.x,H-40,'#ff8a5c',30,260)}}
+ else{b.y+=(H*.23-b.y)*Math.min(1,dt*4);if(C.t>.7){C.n--;C.ph=0;C.t=0;if(C.n<=0)b.charge=null}}}
 function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
- h.x+=(h.tx-h.x)*Math.min(1,dt*14);h.y+=(h.ty-h.y)*Math.min(1,dt*14);h.x=clamp(h.x,20,W-20);h.y=clamp(h.y,H*.32,H-50);h.tx=clamp(h.tx,20,W-20);h.ty=clamp(h.ty,H*.32,H-50);
+ const ex=g.invert>0?W-h.tx:h.tx;h.x+=(ex-h.x)*Math.min(1,dt*14);h.y+=(h.ty-h.y)*Math.min(1,dt*14);h.x=clamp(h.x,20,W-20);h.y=clamp(h.y,H*.32,H-50);h.tx=clamp(h.tx,20,W-20);h.ty=clamp(h.ty,H*.32,H-50);
  if(keys.size){const v=320*dt;if(keys.has('ArrowLeft'))h.tx-=v;if(keys.has('ArrowRight'))h.tx+=v;if(keys.has('ArrowUp'))h.ty-=v;if(keys.has('ArrowDown'))h.ty+=v}
  h.inv-=dt;h.stress=Math.max(0,h.stress-dt*(cfg.c===3?.8:2));h.rea=Math.min(100,h.rea+dt*HS.rr);
  if(S.hero.val==='dobroc')h.hp=Math.min(h.max,h.hp+dt*1.3);
@@ -649,9 +665,9 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  g.cloneT-=dt;if(g.clone){g.clone.life-=dt;if(g.clone.life<=0)g.clone=null}else if(g.cloneT<=0&&!g.winT){g.cloneT=11;const sx=h.x<W/2?1:-1;g.clone={x:clamp(h.x+sx*90*g.u,30,W-30),y:h.y-10,life:4};fxT(g.clone.x,g.clone.y-70,'Iluzja!','#f2c94c',.9);boom(g.clone.x,g.clone.y,'#f2c94c',16,120)}
  if(cfg.c===3){g.flashT-=dt;if(g.flashT<=0){g.flash=1;g.flashT=rnd(3,7);snd(80,.4,'sawtooth',.03)}}g.flash=Math.max(0,g.flash-dt*3);
  // fire
- h.fireT-=dt;if(h.fireT<=0){h.fireT=HS.rate*(h.stress>70?1.7:1);const dm=HS.dmg*(.6+.8*h.conf/100),sp=-620;
+ h.fireT-=dt;if(h.fireT<=0&&!(g.jam>0)){h.fireT=HS.rate*(h.stress>70?1.7:1);const dm=HS.dmg*(.6+.8*h.conf/100),sp=-620;
   const angs=S.hero.val==='spryt'?[-.22,0,.22]:[0];for(const a of angs){const gold=g.al.echo&&Math.random()<.2;g.pb.push({x:h.x,y:h.y-30*g.u,vx:Math.sin(a)*-sp,vy:sp*Math.cos(a),d:dm*(gold?2:1)*(S.hero.val==='spryt'?(a?.3:.85):1),gold})}}
- updMulti(dt);
+ updMulti(dt);updSecret(dt);
  if(S.hero.val==='lojal'){g.droneT-=dt;if(g.droneT<=0){g.droneT=.5;const a=g.t*2.2;g.pb.push({x:h.x+Math.cos(a)*40*g.u,y:h.y-10+Math.sin(a)*14,vx:0,vy:-560,d:HS.dmg*.55,ally:1})}}
  // spawn
  if(!g.boss){if(g.toSpawn>0){g.spT-=dt;if(g.spT<=0){g.spT=Math.max(.28,.6-cfg.c*.06-(cfg.arena?g.wave*.02:0));g.toSpawn--;spawnEn(pick(cfg.ch.en))}}
@@ -660,11 +676,11 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
    fxT(W/2,H*.42,cfg.arena?'Fala '+g.wave:'Fala '+g.wave+' z '+cfg.waves,'#e4ff5c',1.3)}}}
  else{const b=g.boss;b.t+=dt;b.hit=Math.max(0,b.hit-dt);
   if(b.y<H*.23&&b.t<3){b.y+=dt*120}
-  else if(b.hp>0){if(b.stun>0)b.stun-=dt;else{b.x=W/2+Math.sin(b.t*.55)*W*.28;b.y=H*.23+Math.sin(b.t*1.1)*10;b.fT-=dt;
+  else if(b.hp>0){if(b.charge)updCharge(b,dt);else if(b.stun>0)b.stun-=dt;else{b.x=W/2+Math.sin(b.t*.55)*W*.28;b.y=H*.23+Math.sin(b.t*1.1)*10;b.fT-=dt;
    if(b.fT<=0){pattern(b.pats[b.pi++%b.pats.length],b);b.fT=b.rate*(b.hp<b.max*.4?.72:1)*(b.rage?.8:1);snd(160,.15,'sawtooth',.025)}
    b.minT-=dt;if(b.minT<=0){b.minT=b.minE;spawnEn(pick(cfg.ch.en))}}
    for(let i=b.q.length-1;i>=0;i--)if(b.t>=b.q[i].at){const Q=b.q[i],ox=Q.x!=null?Q.x:b.x,oy=Q.y!=null?Q.y:b.y+b.s*.2;eShot(ox,oy,Q.aim?aimA(ox,oy):Q.a,Q.sp||150);b.q.splice(i,1)}
-   if(b.sw.length&&b.hp<=b.max*b.sw[0].at&&!b.warn){b.warn={w:b.sw.shift(),t:1.3};b.rage=1;fxT(W/2,H*.42,'Tajna broń: '+b.warn.w.n+'!','#ff4d6d',1.6);snd(120,.6,'sawtooth',.06);vib([80,40,80])}
+   if(b.sw.length&&b.hp<=b.max*b.sw[0].at&&!b.warn){b.warn={w:b.sw.shift(),t:1.3};b.rage=1;fxT(W/2,H*.42,'Tajna broń: '+b.warn.w.n+'!','#ff4d6d',1.8);fxT(W/2,H*.48,b.warn.w.h,'#ffd0d8',2.6);snd(120,.6,'sawtooth',.06);vib([80,40,80])}
    if(b.warn){b.warn.t-=dt;if(b.warn.t<=0){secret(b,b.warn.w.k);b.warn=null}}
    if(b.mind.length&&b.hp<=b.max*b.mind[0]){b.mind.shift();mindEv();return}}
   if(b.hp<=0&&!g.winT){g.winT=1.6;boom(b.x,b.y,'#e4ff5c',60,320);boom(b.x,b.y,'#2bff9a',40,220);g.shake=.8;snd(60,1,'sawtooth',.06);vib([60,40,120]);g.eb=[]}
@@ -674,13 +690,17 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  for(const e of g.en){e.t+=dt;e.hit=Math.max(0,e.hit-dt);
   if(e.type==='dron'){e.y+=(e.ty-e.y)*Math.min(1,dt*1.5);e.x+=Math.sin(e.t*1.3+e.seed)*50*dt;e.fT-=dt;if(e.fT<=0&&e.y>0){e.fT=1.7*sp0+rnd(0,.7);eShot(e.x,e.y,aimA(e.x,e.y),170)}}
   else if(e.type==='zyg'){e.y+=85*dt*g.u;e.x=e.bx+Math.sin(e.t*2.6+e.seed)*W*.25;e.fT-=dt;if(e.fT<=0){e.fT=2.1*sp0+rnd(0,.8);eShot(e.x,e.y,Math.PI/2,180)}if(e.y>H+40)e.dead=1}
+  else if(e.type==='zelazny'){e.y+=(e.ty-e.y)*Math.min(1,dt*1.2);e.x+=Math.sin(e.t*1.1+e.seed)*70*dt;e.x=clamp(e.x,20,W-20);e.fT-=dt;if(e.fT<=0){e.fT=1.4*sp0+rnd(0,.5);eShot(e.x,e.y,aimA(e.x,e.y),190)}}
+  else if(e.type==='krysztal'){const B=g.boss;if(!B||B.hp<=0){e.dead=1}else{e.ph+=dt*1.4;e.x=B.x+Math.cos(e.ph)*B.s*1.3;e.y=B.y+Math.sin(e.ph)*B.s*.9}continue}
   else if(e.type==='panc'){e.y+=(e.ty-e.y)*Math.min(1,dt*.8);e.x+=Math.sin(e.t*.7+e.seed)*30*dt;e.fT-=dt;if(e.fT<=0&&e.y>0){e.fT=2.3*sp0+rnd(0,.7);const a=aimA(e.x,e.y);for(const o of[-.25,0,.25])eShot(e.x,e.y,a+o,150)}}
   else{if(e.t<e.dive){e.y+=55*dt;e.x+=Math.sin(e.t*4)*40*dt}else{if(!e.vx){const a=aimA(e.x,e.y),v=250*g.u;e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v}e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.y>H+40||e.x<-40||e.x>W+40)e.dead=1}}
   if(Math.hypot(e.x-h.x,e.y-h.y)<e.r+18*g.u){hurt(e.type==='cien'?20:15);e.dead=1;e.hp=0;boom(e.x,e.y,'#ff4d6d',10)}}
  // player bullets
  for(const p of g.pb){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y<-20)p.dead=1;if(p.dead)continue;
   for(const e of g.en){if(!e.dead&&Math.abs(p.x-e.x)<e.r+4&&Math.abs(p.y-e.y)<e.r+4){p.dead=1;e.hp-=p.d;e.hit=.06;if(p.gold)fxT(e.x,e.y-14,'x2','#ffd84a',.5);if(e.hp<=0){e.dead=1;kill(e)}break}}
-  const b=g.boss;if(!p.dead&&b&&b.hp>0&&b.y>0&&Math.abs(p.x-b.x)<b.s*.6&&Math.abs(p.y-b.y)<b.s*.6){p.dead=1;b.hp-=p.d*(b.stun>0?1.5:1);b.hit=.05;if(Math.random()<.3)boom(p.x,p.y,'#e4ff5c',3,90)}}
+  const b=g.boss;if(!p.dead&&b&&b.decoys)for(const d of b.decoys)if(Math.abs(p.x-d.x)<b.s*.5&&Math.abs(p.y-d.y)<b.s*.5){p.dead=1;d.dead=1;boom(d.x,d.y,'#ff7ae6',24,200);fxT(d.x,d.y,'Iluzja!','#ff7ae6',.8);break}
+  if(b&&b.decoys)b.decoys=b.decoys.filter(d=>!d.dead);
+  if(!p.dead&&b&&b.hp>0&&b.y>0&&Math.abs(p.x-b.x)<b.s*.6&&Math.abs(p.y-b.y)<b.s*.6){p.dead=1;if(b.shield){if(Math.random()<.3)boom(p.x,p.y,'#7ad7ff',3,90);continue}b.hp-=p.d*(b.stun>0?1.5:1);b.hit=.05;if(Math.random()<.3)boom(p.x,p.y,'#e4ff5c',3,90)}}
  // enemy bullets
  if(g.beams){for(const m of g.beams){m.t+=dt;if(m.t>.9&&m.t<1.5&&Math.abs(h.x-m.x)<m.w/2)hurt(18+cfg.c*2)}g.beams=g.beams.filter(m=>m.t<1.5)}
  for(const q of g.eb){if(q.home){const a=Math.atan2(h.y-q.y,h.x-q.x);q.vx+=(Math.cos(a)*120-q.vx)*dt*1.5;q.vy+=(Math.sin(a)*120-q.vy)*dt*1.5;q.life-=dt;if(q.life<=0){q.dead=1;for(let i=0;i<20;i++)eShot(q.x,q.y,i*.314,170);boom(q.x,q.y,'#b77cff',30,220);g.shake=.4;continue}}q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>H+20||q.y<-40||q.x<-20||q.x>W+20)q.dead=1;else if(Math.hypot(q.x-h.x,q.y-(h.y-8))<q.r+13*g.u){q.dead=1;hurt(11+cfg.c*1.5)}}
@@ -723,7 +743,7 @@ function updMulti(dt){const g=G,m=g.multi;if(!m)return;m.t+=dt;g.eb=[];
  for(const k of m.cl){if(!k.fired&&m.t>.35+k.d){k.fired=1;const tg=[...g.en.filter(e=>!e.dead),...(g.boss&&g.boss.hp>0?[g.boss]:[])];const T=tg.length?pick(tg):{x:rnd(0,W),y:rnd(0,H*.4)};k.tx=T.x;k.ty=T.y;snd(700+Math.random()*400,.08,'triangle',.03)}}
  if(!m.hit&&m.t>.85){m.hit=1;const mul=S.hero.val==='odwaga'?1.6:1;g.flash=1;g.shake=.5;snd(70,.8,'sawtooth',.07);
   for(const e of g.en){e.hp-=140*mul*g.cfg.d*.6;if(e.hp<=0){e.dead=1;kill(e)}}g.en=g.en.filter(e=>!e.dead);
-  if(g.boss&&g.boss.hp>0){g.boss.hp-=g.boss.max*.09*mul;g.boss.hit=.3}
+  if(g.boss&&g.boss.hp>0&&!g.boss.shield){g.boss.hp-=g.boss.max*.09*mul;g.boss.hit=.3}if(g.boss&&g.boss.decoys){g.boss.decoys=null}
   for(const k of m.cl)if(k.tx!=null)boom(k.tx,k.ty,'#f2c94c',10,200)}
  if(m.t>1.7)g.multi=null}
 function drawMulti(c){const g=G,m=g.multi;if(!m)return;
@@ -744,7 +764,12 @@ addEventListener('keyup',e=>keys.delete(e.key));
 function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(rnd(-5,5)*g.shake*3,rnd(-5,5)*g.shake*3);
  drawBg(c,W,H,g.t,g.cfg.ch===CH[g.cfg.c]?g.cfg.c:CH.indexOf(g.cfg.ch),g.sil,g.cfg.c===3?g.flash:0);
  for(const e of g.en)drawEn(c,e,g.t);
+ if(g.hole){const o=g.hole;c.save();c.translate(o.x,o.y);for(let i=0;i<5;i++){c.rotate(g.t*2+i);c.strokeStyle=`rgba(183,124,255,${.6-i*.1})`;c.lineWidth=3;c.beginPath();c.arc(0,0,(20+i*18)*g.u,0,4);c.stroke()}c.fillStyle='#05010a';c.beginPath();c.arc(0,0,28*g.u,0,7);c.fill();c.restore()}
+ if(g.runes)for(const r of g.runes){if(r.t<0)continue;c.save();c.translate(r.x,r.y);c.rotate(g.t);c.strokeStyle=r.t>1.3?'#e4ff5c':`rgba(109,255,58,${.4+.4*Math.sin(r.t*20)})`;c.lineWidth=3;c.beginPath();c.arc(0,0,r.r,0,7);c.stroke();c.beginPath();for(let i=0;i<5;i++){const a=i*2.513;c.lineTo(Math.cos(a)*r.r*.8,Math.sin(a)*r.r*.8)}c.closePath();c.stroke();c.restore()}
+ if(g.boss&&g.boss.charge&&g.boss.charge.ph===0){c.fillStyle=`rgba(255,77,109,${.15+.12*Math.sin(g.t*30)})`;c.fillRect(g.boss.x-g.boss.s*.6,0,g.boss.s*1.2,H)}
+ if(g.boss&&g.boss.decoys)for(const d of g.boss.decoys)drawBoss(c,{...g.boss,x:d.x,y:d.y,decoys:null,warn:null,hit:0},g.t,h.x);
  if(g.boss&&(g.boss.hp>0||g.winT>1.2))drawBoss(c,g.boss,g.t,h.x);
+ if(g.boss&&g.boss.shield&&g.boss.hp>0){c.strokeStyle=`rgba(122,215,255,${.6+.3*Math.sin(g.t*6)})`;c.lineWidth=4;c.beginPath();c.arc(g.boss.x,g.boss.y,g.boss.s*1.1,0,7);c.stroke()}
  c.globalCompositeOperation='lighter';
  for(const p of g.pb){const col=p.gold?'#ffd84a':p.ally?'#7ad7ff':SUITS[S.hero.suit].c;c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);c.fillStyle=col;c.beginPath();c.moveTo(0,-12);c.lineTo(3.5,2);c.lineTo(-3.5,2);c.closePath();c.fill();c.fillStyle='#f2c94c';c.fillRect(-5,2,10,2.5);c.fillRect(-1.2,4.5,2.4,5);c.restore()}
  if(g.beams)for(const m of g.beams){if(m.t<0)continue;const on=m.t>.9;c.fillStyle=on?'rgba(228,255,92,.75)':`rgba(255,77,109,${.15+.15*Math.sin(m.t*30)})`;c.fillRect(m.x-m.w/2,0,m.w,H);if(on){c.fillStyle='#ffffffcc';c.fillRect(m.x-m.w*.12,0,m.w*.24,H)}}
@@ -760,7 +785,9 @@ function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(r
  for(const w of g.words){const tx='„'+TAUNTS[w.i].t+'”',tw=c.measureText(tx).width+24,th=32*g.u;c.fillStyle='#2a0812ee';c.strokeStyle='#ff4d6d';c.lineWidth=2;rr(c,w.x-tw/2,w.y-th/2,tw,th,th/2);c.fill();c.stroke();c.fillStyle='#ffd0d8';c.fillText(tx,w.x,w.y+1)}
  for(const q of g.goods){const tw=c.measureText(q.t).width+24,th=32*g.u;c.fillStyle='#04301cee';c.strokeStyle='#5dffb4';c.lineWidth=2;rr(c,q.x-tw/2,q.y-th/2,tw,th,th/2);c.fill();c.stroke();c.fillStyle='#d8ffe9';c.fillText(q.t,q.x,q.y+1)}
  c.font=`700 ${Math.round(22*g.u)}px 'Chakra Petch',sans-serif`;
- for(const t of g.tx){c.globalAlpha=Math.min(1,t.life/t.l0*2);c.fillStyle='#000a';c.fillText(t.txt,t.x+2,t.y+2);c.fillStyle=t.col;c.fillText(t.txt,t.x,t.y)}c.globalAlpha=1;
+ const F0=Math.round(22*g.u);for(const t of g.tx){c.font=`700 ${F0}px 'Chakra Petch',sans-serif`;const tw=c.measureText(t.txt).width;if(tw>W-20)c.font=`700 ${Math.floor(F0*(W-20)/tw)}px 'Chakra Petch',sans-serif`;c.globalAlpha=Math.min(1,t.life/t.l0*2);c.fillStyle='#000a';c.fillText(t.txt,t.x+2,t.y+2);c.fillStyle=t.col;c.fillText(t.txt,t.x,t.y)}c.globalAlpha=1;
+ if(g.invert>0){c.fillStyle='rgba(150,90,255,.12)';c.fillRect(0,0,W,H);c.font=`700 ${Math.round(16*g.u)}px 'Chakra Petch'`;c.fillStyle='#c9b3ff';c.fillText('⇄ Lustro odwraca ruchy '+Math.ceil(g.invert),W/2,H*.3)}
+ if(g.jam>0){c.font=`700 ${Math.round(16*g.u)}px 'Chakra Petch'`;c.fillStyle='#ffb347';c.fillText('Broń zablokowana '+Math.ceil(g.jam),W/2,H*.3);for(let i=0;i<4;i++){c.strokeStyle='#ffe066';c.beginPath();c.moveTo(h.x+rnd(-20,20),h.y+rnd(-40,20));c.lineTo(h.x+rnd(-30,30),h.y+rnd(-40,20));c.stroke()}}
  if(h.stress>70){const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'#ff4d6d00');v.addColorStop(1,`rgba(255,77,109,${(h.stress-70)/100+.1*Math.sin(g.t*8)})`);c.fillStyle=v;c.fillRect(0,0,W,H)}
  if(g.flash>0&&g.cfg.c!==3){c.fillStyle=`rgba(228,255,92,${g.flash*.3})`;c.fillRect(0,0,W,H)}
  c.restore();hud()}
