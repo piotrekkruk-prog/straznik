@@ -82,6 +82,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
 .hp i{background:linear-gradient(90deg,#ff4d6d,#ff8f6b)}
 .cf i{background:linear-gradient(90deg,#12a866,#2bff9a)}
 .st i{background:linear-gradient(90deg,#ffb347,#ff4d6d)}
+#bVal{pointer-events:auto;min-height:48px;padding:0 10px;font-size:13px;background:#000a;border-color:#f2c94c88;color:#f2c94c;max-width:96px;line-height:1.1}
 #bPause{pointer-events:auto;min-height:48px;width:48px;padding:0;font-size:18px;background:#000a}
 .ginfo{position:absolute;left:10px;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 64px);text-align:center;pointer-events:none;font:700 15px 'Chakra Petch';text-shadow:0 1px 3px #000}
 .bb{height:10px;border-radius:5px;background:#000a;border:1px solid #2bff9a55;margin:4px auto 0;max-width:420px;overflow:hidden;display:none}
@@ -174,7 +175,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
     <button id="bArena">Arena: walka bez końca</button>
     <button id="bCode">Kod zapisu: przenieś grę na inny telefon</button>
     <div class="row"><button id="bEdit">Edytuj bohatera</button><button id="bSnd">Dźwięk: wł.</button></div>
-    <details class="mut" style="font-size:13px;text-align:center"><summary>Wersja 10 · nowe tajne bronie</summary><div id="dbg" style="text-align:left;margin-top:6px"></div></details>
+    <details class="mut" style="font-size:13px;text-align:center"><summary>Wersja 11 · zmiana mocy w grze</summary><div id="dbg" style="text-align:left;margin-top:6px"></div></details>
   </div>
 </section>
 
@@ -186,7 +187,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
       <div class="bar cf"><i id="bCf"></i><span>Pewność siebie</span></div>
       <div class="bar st"><i id="bSt"></i><span>Stres</span></div>
     </div>
-    <button id="bPause" aria-label="Pauza">II</button>
+    <button id="bVal" aria-label="Zmień moc">Moc</button><button id="bPause" aria-label="Pauza">II</button>
   </div>
   <div class="ginfo"><span id="gT"></span><div class="bb" id="gBB"><i id="gB"></i></div></div>
   <div class="warn" id="warn">Stres rośnie! Ręce drżą i strzelasz wolniej. Użyj Reaktora spokoju.</div>
@@ -543,7 +544,8 @@ function renderMap(){if(!S.hero)return show('title');
  $('#mName').textContent=S.hero.name;
  const al=allies();
  const golds=(S.med||[]).filter(x=>x===3).length;
- $('#mChips').innerHTML=`<span class="chip">Złote medale ${golds}/24</span><span class="chip">Poziom ${lvl()}</span><span class="chip c">${S.cr} kryształów</span><span class="chip">${esc(valOf(S.hero.val).n)}</span>${S.ng?`<span class="chip c">Legenda ${S.ng}</span>`:''}${al.mira?'<span class="chip">Mira</span>':''}${al.bastion?'<span class="chip">Bastion</span>':''}${al.echo?'<span class="chip">Echo</span>':''}`;
+ $('#mChips').innerHTML=`<span class="chip">Złote medale ${golds}/24</span><span class="chip">Poziom ${lvl()}</span><span class="chip c">${S.cr} kryształów</span><button class="chip" id="chVal" style="min-height:0;cursor:pointer">Moc: ${esc(valOf(S.hero.val).n)} ▾</button>${S.ng?`<span class="chip c">Legenda ${S.ng}</span>`:''}${al.mira?'<span class="chip">Mira</span>':''}${al.bastion?'<span class="chip">Bastion</span>':''}${al.echo?'<span class="chip">Echo</span>':''}`;
+ $('#chVal').onclick=pickVal;
  const dn=S.lastDaily===today();
  $('#bDaily').textContent=dn?`Trening reaktora zrobiony dziś. Seria: ${S.streak} ${S.streak===1?'dzień':'dni'}`:`Codzienny trening reaktora: +${30+Math.min(50,S.streak*5)} kryształów`;
  $('#chs').innerHTML=CH.map((ch,ci)=>{const lock=ci*4>S.prog;return `<div class="ch${lock?' lock':''}" style="--a:${ch.a};--b:${ch.b}"><div><div class="pl">Rozdział ${ci+1} · ${ch.pl}</div><h3>${lock?'Zablokowany':ch.n}</h3>${lock?'':`<div class="pl">Boss: ${ch.boss.n}</div>`}</div><div class="nodes">${[0,1,2,3].map(m=>{const i=ci*4+m,d=i<S.prog,n=i===S.prog;return `<button data-l="${i}" class="${d?'d':''}${n?' n':''}${m===3?' b':''}" ${i>S.prog?'disabled':''}>${m===3?'Boss':(m+1)}${(S.med||[])[i]?`<i class="md m${S.med[i]}"></i>`:d?' ✓':''}</button>`}).join('')}</div></div>`}).join('');
@@ -750,6 +752,12 @@ function drawMulti(c){const g=G,m=g.multi;if(!m)return;
  for(const k of m.cl){const a=Math.min(1,Math.max(0,(m.t-k.d)/.25))*(m.t>1.3?Math.max(0,(1.7-m.t)/.4):1);if(a<=0)continue;
   drawHero(c,k.x,k.y,52*g.u,{suit:S.hero.suit,img:heroImg,t:g.t+k.d*9,alpha:a*.85});
   if(k.fired&&m.t<.95){const p=Math.min(1,(m.t-.35-k.d)/.45);if(p>0){const x=k.x+(k.tx-k.x)*p,y=k.y-30+(k.ty-k.y+30)*p;c.save();c.translate(x,y);c.rotate(Math.atan2(k.ty-k.y,k.tx-k.x)+Math.PI/2);c.globalCompositeOperation='lighter';c.fillStyle='#f2c94c';c.beginPath();c.moveTo(0,-16);c.lineTo(5,3);c.lineTo(-5,3);c.closePath();c.fill();c.fillStyle='#f2c94c55';c.fillRect(-2,3,4,26);c.restore()}}}}
+async function pickVal(){const g=G;if(g&&(g.paused||g.done))return;if(g)g.paused=true;
+ const cv0=S.hero.val,o=VALUES.map(v=>(v.id===cv0?'✓ ':'')+v.n+': '+v.d);
+ const k=await ask({title:'Zmień moc',text:'Twoja moc pochodzi z wartości. Możesz ją zmienić w każdej chwili.',opts:[...o,'Zostaw jak jest']});
+ if(k<VALUES.length&&VALUES[k].id!==cv0){S.hero.val=VALUES[k].id;save();if(G===g&&g)fxT(W/2,H*.45,'Moc: '+VALUES[k].n,'#f2c94c',1.3)}
+ if(G===g&&g){g.paused=false;last=performance.now()}if(cur==='map')renderMap()}
+$('#bVal').onclick=pickVal;
 $('#bRea').onclick=useRea;$('#bUlt').onclick=useUlt;
 $('#bPause').onclick=async()=>{const g=G;if(!g||g.paused||g.done)return;g.paused=true;
  const k=await ask({title:'Pauza',text:'Bohater czeka. Możesz odetchnąć.',opts:['Wznów','Wróć na mapę',S.mute?'Włącz dźwięk':'Wycisz dźwięk']});
@@ -791,8 +799,8 @@ function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(r
  if(h.stress>70){const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'#ff4d6d00');v.addColorStop(1,`rgba(255,77,109,${(h.stress-70)/100+.1*Math.sin(g.t*8)})`);c.fillStyle=v;c.fillRect(0,0,W,H)}
  if(g.flash>0&&g.cfg.c!==3){c.fillStyle=`rgba(228,255,92,${g.flash*.3})`;c.fillRect(0,0,W,H)}
  c.restore();hud()}
-const bHp=$('#bHp'),bCf=$('#bCf'),bSt=$('#bSt'),bRea=$('#bRea'),bUlt=$('#bUlt'),gT=$('#gT'),gB=$('#gB'),gBB=$('#gBB'),warn=$('#warn');
-function hud(){const g=G,h=g.hero;bHp.style.width=h.hp/h.max*100+'%';bCf.style.width=h.conf+'%';bSt.style.width=h.stress+'%';
+const bVal=$('#bVal'),bHp=$('#bHp'),bCf=$('#bCf'),bSt=$('#bSt'),bRea=$('#bRea'),bUlt=$('#bUlt'),gT=$('#gT'),gB=$('#gB'),gBB=$('#gBB'),warn=$('#warn');
+function hud(){const g=G,h=g.hero;const vn=valOf(S.hero.val).n;if(bVal.textContent!==vn)bVal.textContent=vn;bHp.style.width=h.hp/h.max*100+'%';bCf.style.width=h.conf+'%';bSt.style.width=h.stress+'%';
  bRea.style.setProperty('--p',h.rea);bRea.classList.toggle('rdy',h.rea>=100);bUlt.style.setProperty('--p',h.ult);bUlt.classList.toggle('rdy',h.ult>=100);
  warn.style.display=h.stress>70&&h.rea>=100?'block':'none';
  if(g.boss){const t=g.boss.n;if(gT.textContent!==t)gT.textContent=t;gBB.style.display='block';gB.style.width=Math.max(0,g.boss.hp/g.boss.max*100)+'%'}
