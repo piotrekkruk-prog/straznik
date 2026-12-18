@@ -174,7 +174,7 @@ input[type=range]{padding:0;accent-color:var(--em);height:36px;border:0;backgrou
     <button id="bArena">Arena: walka bez końca</button>
     <button id="bCode">Kod zapisu: przenieś grę na inny telefon</button>
     <div class="row"><button id="bEdit">Edytuj bohatera</button><button id="bSnd">Dźwięk: wł.</button></div>
-    <p class="mut" style="text-align:center;font-size:13px">Wersja 8 · multicios</p>
+    <details class="mut" style="font-size:13px;text-align:center"><summary>Wersja 9 · tajna broń bossów</summary><div id="dbg" style="text-align:left;margin-top:6px"></div></details>
   </div>
 </section>
 
@@ -286,35 +286,35 @@ const RIVAL=['Ciesz się zwycięstwem na całego. Radość po wygranej to paliwo
 const GROW=['Porażka to nie koniec. To dane treningowe: teraz wiesz, jak walczy wróg.','Najlepsi bohaterowie przegrywali wiele razy. Różnica? Zawsze wracali.','Twój mózg właśnie się uczy. Każda próba buduje nowe połączenia.','Nie przegrałeś. Zrobiłeś rozpoznanie terenu.','Upadek bohatera to tylko przerwa przed powrotem.'];
 const CH=[
  {n:'Pierwszy sygnał',pl:'Miasto o zmierzchu',bg:['#0b2c1d','#020805'],a:'#0f3a26',b:'#071a10',sil:'city',en:['dron','dron','zyg'],mind:'g',
-  boss:{k:'najemnik',n:'Łamignat, najemnik Voratha',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
+  boss:{sw:[['nova','Wstrząs ziemi']],k:'najemnik',n:'Łamignat, najemnik Voratha',hp:650,pats:['aim','fan'],rate:1.7,mind:[.5],min:6},
   intro:[['N','Nad miastem otwiera się zielony portal. To znak Voratha, Żelaznego Władcy w zielonym płaszczu, czarnoksiężnika, który chce zgasić w ludziach wiarę w siebie.'],['V','Mali ludzie. Wystarczy, że powiem im, jacy są słabi. Sami w to uwierzą.'],['N','{name}, jesteś Strażnikiem, mistrzem iluzji w zielono-złotym płaszczu. Umiesz tworzyć swoje klony i rzucać sztyletami światła. Ale twoja prawdziwa moc nie bierze się z wyglądu ani z mięśni. Bierze się z tego, co cenisz: {val}.']],
   pre:[['V','Mój najemnik Łamignat zmiażdży cię, zanim zdążysz się zawstydzić.'],['N','Łamignat to tylko pięści i krzyk. Pierwszy z sześciu wrogów, każdy kolejny będzie silniejszy.']],
   les:{t:'Moc z wartości',x:'Twoja siła pochodzi z tego, kim jesteś i co robisz, a nie z tego, jak wyglądasz. Wygląd to kostium. Wartości to reaktor, który go zasila.'}},
  {n:'Las szeptów',pl:'Mroczny las pełen cieni',bg:['#062a1a','#010a05'],a:'#0b3321',b:'#04140b',sil:'forest',en:['dron','cien','zyg','cien'],mind:'g',
-  boss:{k:'czarodziejka',n:'Szeptucha, czarodziejka iluzji',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
+  boss:{sw:[['clones3','Lustro iluzji']],k:'czarodziejka',n:'Szeptucha, czarodziejka iluzji',hp:900,pats:['fan','aim','ring'],rate:1.6,mind:[.66,.33],min:6},
   intro:[['Mira','Jestem Mira. Nie mówię dużo, ale słyszę wszystko. Cienie w tym lesie rzucają słowami.'],['Mira','Słowa nie mają mocy, dopóki w nie nie uwierzysz. Postaw tarczę wewnętrzną: zanim słowo w ciebie trafi, zdecyduj, czy to prawda.']],
   pre:[['V','Szeptucha zna każde słowo, które cię kiedyś zabolało. Jej iluzje wyglądają jak prawda.'],['Mira','Ty też znasz iluzje. Tylko twoje służą dobru.']],
   les:{t:'Tarcza wewnętrzna',x:'Głupi żart albo docinek to cudza opinia, nie fakt. Możesz go zatrzymać na tarczy: „To mówi więcej o nim niż o mnie”. Nie musisz odpowiadać atakiem i nie musisz w to wierzyć.'},
   ally:['Mira','Od teraz lecę z tobą. Moje zakłócacze spowalniają pociski wroga.']},
  {n:'Labirynt luster',pl:'Korytarze z krzywych zwierciadeł',bg:['#141f3a','#04060d'],a:'#1b2a4a',b:'#070b16',sil:'mirror',en:['zyg','panc','dron','cien'],mind:'cmp',
-  boss:{k:'lustro',n:'Lustrzany Bliźniak',hp:1100,pats:['aim','spiral','fan'],rate:1.5,mind:[.66,.33],min:7},
+  boss:{sw:[['sides','Pułapka luster']],k:'lustro',n:'Lustrzany Bliźniak',hp:1100,pats:['aim','spiral','fan'],rate:1.5,mind:[.66,.33],min:7},
   intro:[['N','Każde lustro pokazuje cię trochę inaczej: za grubo, za wysokie czoło, za dziwnie. Lustra Voratha kłamią. Pokazują tylko to, czego się boisz.'],['Mira','Nie patrz w odbicia. Patrz na to, co robisz.']],
   pre:[['?','Spójrz na mnie. Jestem tobą, tylko lepszym. No dalej, porównaj się!']],
   les:{t:'Koniec porównań',x:'Porównujesz swoje „od środka” z cudzym „z zewnątrz”. To nieuczciwa walka. Jedyne uczciwe porównanie: ja dziś i ja wczoraj. Ciało nosi cię, gra, biega i przytula. Jest twoim kombinezonem, nie twoją oceną.'}},
  {n:'Burza w głowie',pl:'Szczyt, nad którym szaleje burza',bg:['#1b2b25','#050807'],a:'#1d3229',b:'#08110d',sil:'storm',en:['dron','zyg','panc','zyg'],mind:'st',
-  boss:{k:'robot',n:'Burzotron, maszyna paniki',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{sw:[['beams','Burza laserów']],k:'robot',n:'Burzotron, maszyna paniki',hp:1300,pats:['ring','aim','spiral'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Bastion','Jestem Bastion. Duży i spokojny. Wiesz, czemu burza mnie nie przewraca? Bo oddycham.'],['Bastion','Wdech na cztery. Zatrzymaj na cztery. Wydech na cztery. Zatrzymaj na cztery. To oddech pudełkowy. Ciało się uspokaja, a głowa idzie za nim.'],['N','W tym rozdziale stres rośnie szybciej. Używaj Reaktora spokoju.']],
   pre:[['V','Burzotron to maszyna, którą zbudowałem z ludzkiej paniki. Zobaczymy, jak strzelasz z drżącymi rękami.'],['Bastion','Najpierw oddech. Potem walka.']],
   les:{t:'Reaktor spokoju',x:'Stres to energia. Gdy jest jej za dużo, ręce drżą, a myśli pędzą. Oddech pudełkowy to przycisk, który masz zawsze przy sobie: w szkole, przed klasówką, po przykrym tekście.'},
   ally:['Bastion','Idę z tobą. Co kilka chwil postawię wokół ciebie bańkę, która zatrzyma jeden cios.']},
  {n:'Zamek samotności',pl:'Lodowa twierdza na krańcu świata',bg:['#0f1c27','#030609'],a:'#13263a',b:'#050a10',sil:'castle',en:['cien','panc','dron','cien'],mind:'sad',
-  boss:{k:'tytan',n:'Tytan Pustki',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
+  boss:{sw:[['orb','Pięść Pustki']],k:'tytan',n:'Tytan Pustki',hp:1500,pats:['fan','spiral','ring'],rate:1.4,mind:[.66,.33],min:6},
   intro:[['Echo','Jestem Echo. Mówią, że jestem dziwny, bo widzę wzory i pamiętam każdy szczegół. Kiedyś zamknąłem się tutaj sam.'],['Echo','Smutek mnie tu zamknął. Ale smutek to nie wróg. Wrogiem jest to, że nikomu o nim nie mówiłem.']],
   pre:[['V','Tytan Pustki chce wymazać każdą przyjaźń we wszechświecie. Każdy bohater w końcu zostaje sam.'],['Mira','Nie on.'],['Bastion','Nie dzisiaj.']],
   les:{t:'Smutek i odrzucenie',x:'Smutek po odrzuceniu jest normalny. Znaczy, że zależy ci na ludziach. Nie musisz go ukrywać. Powiedz komuś zaufanemu. Wystarczy kilku dobrych przyjaciół, nie wszyscy.'},
   ally:['Echo','Dołączam. Widzę słabe punkty wrogów, więc twoje strzały czasem trafią podwójnie.']},
  {n:'Dzień Zagłady',pl:'Serce zielonego portalu',bg:['#1d3a10','#040a02'],a:'#24461a',b:'#081405',sil:'doom',en:['dron','zyg','panc','cien'],mind:'all',
-  boss:{k:'vorath',n:'Vorath, Żelazny Władca',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
+  boss:{sw:[['beams','Zielone pioruny'],['orb','Kula zagłady'],['nova','Dzień Zagłady']],k:'vorath',n:'Vorath, Żelazny Władca',hp:2400,pats:['aim','fan','spiral','ring'],rate:1.15,mind:[.75,.5,.25],min:5},
   intro:[['V','Przeszedłeś przez lustra i burze. Ale ja jestem wszystkimi twoimi wątpliwościami naraz.'],['Mira','Jesteśmy z tobą.'],['Bastion','Oddychaj.'],['Echo','Widzę jego wzór. Da się go pokonać.']],
   pre:[['V','Spójrz na siebie. Myślisz, że ktoś taki jak ty może mnie zatrzymać?'],['@','Tak. Bo nie walczę wyglądem. Walczę tym, kim jestem.']],
   les:{t:'Prawdziwe zwycięstwo',x:'Wygrałeś nie dlatego, że nigdy nie upadłeś. Wygrałeś, bo za każdym razem wstawałeś, oddychałeś i wybierałeś swoje wartości. Ta moc zostaje z tobą także poza grą.'}}];
@@ -492,6 +492,7 @@ function drawBoss(c,b,t,hx){const s=b.s;c.save();c.translate(b.x,b.y);
   c.strokeStyle='#0a0f0c';c.lineWidth=1.5;c.beginPath();for(let i=-2;i<=2;i++){c.moveTo(i*s*.045,-s*.58);c.lineTo(i*s*.045,-s*.48)}c.stroke();
   c.fillStyle='#cfd6dc';for(const [rx,ry] of[[-.22,-.82],[.22,-.82],[-.24,-.6],[.24,-.6]]){c.beginPath();c.arc(rx*s,ry*s,s*.018,0,7);c.fill()}
   for(const sx of[-1,1]){const hy=s*.25+Math.sin(t*2+sx)*s*.06;c.fillStyle='#5d666e';rr(c,sx*s*.62-s*.1,hy-s*.1,s*.2,s*.2,s*.05);c.fill();glow(sx*s*.62,hy-s*.12,s*.3*(1+.2*Math.sin(t*5+sx)),'#6dff3acc')}}
+ if(b.warn){glow(0,0,s*1.6*(1+.2*Math.sin(t*25)),'#ff2d2daa')}
  if(b.hit>0){c.globalCompositeOperation='lighter';c.globalAlpha=.25;c.fillStyle='#fff';c.beginPath();c.arc(0,0,s*.7,0,7);c.fill()}
  c.restore()}
 
@@ -547,11 +548,12 @@ function renderMap(){if(!S.hero)return show('title');
  const nx=Math.min(S.prog,23),nc=CH[Math.floor(nx/4)],nm=nx%4;
  $('#bPlay').textContent=S.prog>=24?'Graj: Vorath jeszcze raz':`Graj: ${nc.n}, ${nm===3?'boss':'misja '+(nm+1)}`;
  $('#bArena').disabled=S.prog<4;$('#bArena').textContent=S.prog<4?'Arena: odblokujesz po rozdziale 1':`Arena: walka bez końca (rekord: fala ${S.arena})`;
+ $('#dbg').textContent=(S.log||[]).slice().reverse().join(' · ')||'Brak historii';
  $('#bSnd').textContent='Dźwięk: '+(S.mute?'wył.':'wł.');
  if(S.prog>=24&&!S.seen.end){} }
 $('#bEdit').onclick=()=>openCreate(true);
-$('#bPlay').onclick=()=>play(Math.min(S.prog,23));
-{let lastT=0;const go=e=>{const b=e.target.closest&&e.target.closest('.nodes button');if(!b||b.disabled)return;const now=Date.now();if(now-lastT<600)return;lastT=now;e.preventDefault();play(+b.dataset.l)};
+$('#bPlay').onclick=()=>play(Math.min(S.prog,23),'graj');
+{let lastT=0;const go=e=>{const b=e.target.closest&&e.target.closest('.nodes button');if(!b||b.disabled)return;const now=Date.now();if(now-lastT<600)return;lastT=now;e.preventDefault();play(+b.dataset.l,'kafelek')};
  $('#chs').addEventListener('click',go);$('#chs').addEventListener('touchend',go,{passive:false})}
 $('#bSnd').onclick=()=>{S.mute=!S.mute;save();renderMap()};
 $('#bArena').onclick=()=>play(-1);
@@ -604,13 +606,15 @@ function startLevel(cfg){show('game');fit();HS=heroStats();const S0=Math.min(W,H
   pb:[],eb:[],en:[],fx:[],tx:[],words:[],wave:0,toSpawn:0,spT:0,waveGap:1.2,boss:null,paused:true,done:false,cr:0,kills:0,
   tauntT:cfg.i===0?14:rnd(7,11),droneT:0,shake:0,flash:0,flashT:rnd(3,6),winT:0,al:allies(),sil:makeSil(cfg.ch.sil,W,H),usedT:[],goods:[],goodT:rnd(5,8),clone:null,cloneT:6};
  if(cfg.boss){const B=cfg.ch.boss;G.boss={k:B.k,n:B.n,hp:B.hp*1.8*cfg.d,max:B.hp*1.8*cfg.d,pats:B.pats,rate:.8*B.rate/Math.sqrt(cfg.d/(1+cfg.c*.3)),mind:B.mind.slice(),minE:B.min,minT:B.min,
-  x:W/2,y:-100,s:Math.min(W,H)*.2,t:0,fT:2.2,pi:0,q:[],stun:0,hit:0,mi:0};G.tauntT=rnd(10,14)}
+  x:W/2,y:-100,s:Math.min(W,H)*.2,t:0,fT:2.2,pi:0,q:[],stun:0,hit:0,mi:0,sw:B.sw.map((w,i)=>({k:w[0],n:w[1],at:B.sw.length>1?[.6,.35,.15][i]:.25}))};G.tauntT=rnd(10,14)}
  cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
 function loop(now){if(cur!=='game'||!G)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!G.paused&&!G.done)upd(dt);else if(G.done&&G.winT===0)updFx(dt);if(G)draw()}
-async function play(i){const cfg=lvlCfg(i);startLevel(cfg);G.paused=true;
+let lastPlay=0;
+function logEv(t){S.log=(S.log||[]).slice(-14);const d=new Date();S.log.push(d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' '+t)}
+async function play(i,src){const now=Date.now();if(now-lastPlay<1500)return;lastPlay=now;logEv('start '+(i<0?'arena':'misja '+(i+1))+(src?' ('+src+')':''));const cfg=lvlCfg(i);startLevel(cfg);G.paused=true;
  if(!cfg.arena){if(cfg.m===0&&!S.seen['i'+cfg.c+'_'+S.ng]){await story(cfg.ch.intro);S.seen['i'+cfg.c+'_'+S.ng]=1;save()}
   if(cfg.boss)await story(cfg.ch.pre)}
- if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz multicios.<br><br><b>Multicios</b> (limonkowy): gdy pełny, twoje klony pojawiają się na całym ekranie i jednocześnie atakują wszystkich wrogów.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
+ if(!S.seen.tut){await ask({title:'Jak grać',text:'<b>Przesuwaj palcem</b> po ekranie, a bohater pójdzie za nim. Strzela sam.<br><br><b>Pewność siebie</b> wzmacnia twoje strzały. <b>Stres</b> rośnie, gdy obrywasz, a przy dużym stresie strzelasz wolniej.<br><br><b>Reaktor spokoju</b> (niebieski): gdy się naładuje, dotknij go i oddychaj. Zbijesz stres i naładujesz multicios.<br><br><b>Multicios</b> (limonkowy): gdy pełny, twoje klony pojawiają się na całym ekranie i jednocześnie atakują wszystkich wrogów.<br><br>Co jakiś czas tworzysz <b>iluzję</b>: złotego klona, w którego celują wrogowie. Wykorzystaj ten moment.<br><br>Każdy boss ma <b>tajną broń</b>. Gdy jest bliski porażki, zaświeci się na czerwono i jej użyje. Wtedy uciekaj z czerwonych pasów i od fioletowej kuli.<br><br>Uważaj na <b>czerwone dymki ze słowami</b>. To docinki. Zdecydujesz, co z nimi zrobić. <b>Zielone dymki</b> to wsparcie od drużyny: łap je, dodają sił.',opts:['Rozumiem, do boju!']});S.seen.tut=1;save()}
  if(!G)return;if(cfg.arena)fxT(W/2,H*.4,'Arena','#e4ff5c',1.5);else fxT(W/2,H*.4,cfg.boss?cfg.ch.boss.n:'Misja '+(cfg.m+1),'#e4ff5c',1.6);
  G.paused=false;last=performance.now()}
 function fxT(x,y,txt,col,life=1){if(G)G.tx.push({x,y,txt,col,life,l0:life})}
@@ -628,6 +632,13 @@ function pattern(p,b){const x=b.x,y=b.y+b.s*.3;
  else if(p==='fan'){for(let i=0;i<9;i++)eShot(x,y,Math.PI/2+(i-4)*.2,160)}
  else if(p==='ring'){const o=rnd(0,1);for(let i=0;i<16;i++)eShot(x,y,o+i*.3927,140)}
  else if(p==='spiral'){for(let k=0;k<18;k++)b.q.push({at:b.t+k*.07,a:k*.55+b.t})}}
+function secret(b,k){const g=G,d=Math.min(2.2,g.cfg.d);
+ if(k==='nova'){for(let r=0;r<3;r++)for(let i=0;i<22;i++)b.q.push({at:b.t+r*.45,a:i*.2856+r*.14,sp:130+r*25})}
+ else if(k==='clones3'){for(const xx of[.2,.5,.8])for(let r=0;r<3;r++)for(let i=0;i<7;i++)b.q.push({at:b.t+r*.5,x:W*xx,y:H*.2,a:Math.PI/2+(i-3)*.22,sp:150});boom(W*.2,H*.2,'#ff4fd8',20,160);boom(W*.8,H*.2,'#ff4fd8',20,160)}
+ else if(k==='sides'){for(let i=0;i<14;i++){const L=i%2===0;b.q.push({at:b.t+i*.12,x:L?5:W-5,y:H*(.35+Math.random()*.5),aim:1,sp:210})}}
+ else if(k==='beams'){g.beams=g.beams||[];const n=W>500?5:4;for(let i=0;i<n;i++)g.beams.push({x:(i+.5)*W/n+rnd(-15,15),w:W/n*.55,t:-i*.35});g.beams.push({x:g.hero.x,w:W*.16,t:-.2})}
+ else if(k==='orb'){g.eb.push({x:b.x,y:b.y+b.s*.4,vx:0,vy:60,r:18*g.u,home:1,life:3.2});}
+ g.shake=.4}
 function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  h.x+=(h.tx-h.x)*Math.min(1,dt*14);h.y+=(h.ty-h.y)*Math.min(1,dt*14);h.x=clamp(h.x,20,W-20);h.y=clamp(h.y,H*.32,H-50);h.tx=clamp(h.tx,20,W-20);h.ty=clamp(h.ty,H*.32,H-50);
  if(keys.size){const v=320*dt;if(keys.has('ArrowLeft'))h.tx-=v;if(keys.has('ArrowRight'))h.tx+=v;if(keys.has('ArrowUp'))h.ty-=v;if(keys.has('ArrowDown'))h.ty+=v}
@@ -650,9 +661,11 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
  else{const b=g.boss;b.t+=dt;b.hit=Math.max(0,b.hit-dt);
   if(b.y<H*.23&&b.t<3){b.y+=dt*120}
   else if(b.hp>0){if(b.stun>0)b.stun-=dt;else{b.x=W/2+Math.sin(b.t*.55)*W*.28;b.y=H*.23+Math.sin(b.t*1.1)*10;b.fT-=dt;
-   if(b.fT<=0){pattern(b.pats[b.pi++%b.pats.length],b);b.fT=b.rate*(b.hp<b.max*.4?.72:1);snd(160,.15,'sawtooth',.025)}
+   if(b.fT<=0){pattern(b.pats[b.pi++%b.pats.length],b);b.fT=b.rate*(b.hp<b.max*.4?.72:1)*(b.rage?.8:1);snd(160,.15,'sawtooth',.025)}
    b.minT-=dt;if(b.minT<=0){b.minT=b.minE;spawnEn(pick(cfg.ch.en))}}
-   for(let i=b.q.length-1;i>=0;i--)if(b.t>=b.q[i].at){eShot(b.x,b.y+b.s*.2,b.q[i].a,150);b.q.splice(i,1)}
+   for(let i=b.q.length-1;i>=0;i--)if(b.t>=b.q[i].at){const Q=b.q[i],ox=Q.x!=null?Q.x:b.x,oy=Q.y!=null?Q.y:b.y+b.s*.2;eShot(ox,oy,Q.aim?aimA(ox,oy):Q.a,Q.sp||150);b.q.splice(i,1)}
+   if(b.sw.length&&b.hp<=b.max*b.sw[0].at&&!b.warn){b.warn={w:b.sw.shift(),t:1.3};b.rage=1;fxT(W/2,H*.42,'Tajna broń: '+b.warn.w.n+'!','#ff4d6d',1.6);snd(120,.6,'sawtooth',.06);vib([80,40,80])}
+   if(b.warn){b.warn.t-=dt;if(b.warn.t<=0){secret(b,b.warn.w.k);b.warn=null}}
    if(b.mind.length&&b.hp<=b.max*b.mind[0]){b.mind.shift();mindEv();return}}
   if(b.hp<=0&&!g.winT){g.winT=1.6;boom(b.x,b.y,'#e4ff5c',60,320);boom(b.x,b.y,'#2bff9a',40,220);g.shake=.8;snd(60,1,'sawtooth',.06);vib([60,40,120]);g.eb=[]}
   if(g.winT){g.winT-=dt;if(g.winT<=0){g.winT=0;return win()}}}
@@ -669,7 +682,8 @@ function upd(dt){const g=G,h=g.hero,cfg=g.cfg;g.t+=dt;
   for(const e of g.en){if(!e.dead&&Math.abs(p.x-e.x)<e.r+4&&Math.abs(p.y-e.y)<e.r+4){p.dead=1;e.hp-=p.d;e.hit=.06;if(p.gold)fxT(e.x,e.y-14,'x2','#ffd84a',.5);if(e.hp<=0){e.dead=1;kill(e)}break}}
   const b=g.boss;if(!p.dead&&b&&b.hp>0&&b.y>0&&Math.abs(p.x-b.x)<b.s*.6&&Math.abs(p.y-b.y)<b.s*.6){p.dead=1;b.hp-=p.d*(b.stun>0?1.5:1);b.hit=.05;if(Math.random()<.3)boom(p.x,p.y,'#e4ff5c',3,90)}}
  // enemy bullets
- for(const q of g.eb){q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>H+20||q.y<-40||q.x<-20||q.x>W+20)q.dead=1;else if(Math.hypot(q.x-h.x,q.y-(h.y-8))<q.r+13*g.u){q.dead=1;hurt(11+cfg.c*1.5)}}
+ if(g.beams){for(const m of g.beams){m.t+=dt;if(m.t>.9&&m.t<1.5&&Math.abs(h.x-m.x)<m.w/2)hurt(18+cfg.c*2)}g.beams=g.beams.filter(m=>m.t<1.5)}
+ for(const q of g.eb){if(q.home){const a=Math.atan2(h.y-q.y,h.x-q.x);q.vx+=(Math.cos(a)*120-q.vx)*dt*1.5;q.vy+=(Math.sin(a)*120-q.vy)*dt*1.5;q.life-=dt;if(q.life<=0){q.dead=1;for(let i=0;i<20;i++)eShot(q.x,q.y,i*.314,170);boom(q.x,q.y,'#b77cff',30,220);g.shake=.4;continue}}q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>H+20||q.y<-40||q.x<-20||q.x>W+20)q.dead=1;else if(Math.hypot(q.x-h.x,q.y-(h.y-8))<q.r+13*g.u){q.dead=1;hurt(11+cfg.c*1.5)}}
  // words
  if(!g.words.length&&!g.winT){g.tauntT-=dt;if(g.tauntT<=0){g.tauntT=rnd(9,14)*(cfg.c===1?.75:1);let pool=TAUNTS.map((_,i)=>i).filter(i=>!g.usedT.includes(i));if(!pool.length)pool=TAUNTS.map((_,i)=>i);const fresh=pool.filter(i=>!S.shields.includes(i));if(fresh.length&&Math.random()<.7)pool=fresh;const i=pick(pool);g.usedT.push(i);g.words.push({i,x:rnd(60,W-60),y:-20,t:0})}}
  g.goodT-=dt;if(g.goodT<=0&&!g.winT){g.goodT=rnd(7,12);g.goods.push({t:pick(GOOD),x:rnd(60,W-60),y:-20,vx:rnd(-30,30)})}
@@ -733,7 +747,8 @@ function draw(){const g=G,c=cx,h=g.hero;c.save();if(g.shake>0&&!RM)c.translate(r
  if(g.boss&&(g.boss.hp>0||g.winT>1.2))drawBoss(c,g.boss,g.t,h.x);
  c.globalCompositeOperation='lighter';
  for(const p of g.pb){const col=p.gold?'#ffd84a':p.ally?'#7ad7ff':SUITS[S.hero.suit].c;c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);c.fillStyle=col;c.beginPath();c.moveTo(0,-12);c.lineTo(3.5,2);c.lineTo(-3.5,2);c.closePath();c.fill();c.fillStyle='#f2c94c';c.fillRect(-5,2,10,2.5);c.fillRect(-1.2,4.5,2.4,5);c.restore()}
- for(const q of g.eb){c.fillStyle="#ff4d6d88";c.beginPath();c.arc(q.x,q.y,q.r*2.2,0,7);c.fill();c.fillStyle="#ffe3e8";c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}
+ if(g.beams)for(const m of g.beams){if(m.t<0)continue;const on=m.t>.9;c.fillStyle=on?'rgba(228,255,92,.75)':`rgba(255,77,109,${.15+.15*Math.sin(m.t*30)})`;c.fillRect(m.x-m.w/2,0,m.w,H);if(on){c.fillStyle='#ffffffcc';c.fillRect(m.x-m.w*.12,0,m.w*.24,H)}}
+ for(const q of g.eb){c.fillStyle=q.home?"#b77cff88":"#ff4d6d88";c.beginPath();c.arc(q.x,q.y,q.r*2.2,0,7);c.fill();c.fillStyle="#ffe3e8";c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}
  for(const f of g.fx){c.globalAlpha=Math.min(1,f.life*2);c.fillStyle=f.col;c.fillRect(f.x,f.y,f.r,f.r)}c.globalAlpha=1;
  c.globalCompositeOperation='source-over';
  drawMulti(c);
@@ -755,7 +770,7 @@ function hud(){const g=G,h=g.hero;bHp.style.width=h.hp/h.max*100+'%';bCf.style.w
  warn.style.display=h.stress>70&&h.rea>=100?'block':'none';
  if(g.boss){const t=g.boss.n;if(gT.textContent!==t)gT.textContent=t;gBB.style.display='block';gB.style.width=Math.max(0,g.boss.hp/g.boss.max*100)+'%'}
  else{const t=g.cfg.arena?`Arena · fala ${g.wave} · rekord ${S.arena}`:`${g.cfg.ch.n} · misja ${g.cfg.m+1} · fala ${g.wave}/${g.cfg.waves}`;if(gT.textContent!==t)gT.textContent=t;gBB.style.display='none'}}
-async function win(){const g=G;if(!g||g.done)return;g.done=true;const cfg=g.cfg;
+async function win(){const g=G;if(!g||g.done)return;g.done=true;const cfg=g.cfg;logEv('wygrana misja '+(cfg.i+1));
  const cr=g.cr+15+cfg.c*8+(cfg.boss?50:0),xp=40+cfg.c*15+(cfg.boss?90:0);S.cr+=cr;S.xp+=xp;const lv0=lvl();
  const first=cfg.i>=S.prog;if(first)S.prog=cfg.i+1;save();snd(660,.2,'triangle',.05);setTimeout(()=>snd(990,.3,'triangle',.05),180);
  const lup=lvl()>lv0;const hpP=g.hero.hp/g.hero.max,md=hpP>=.7?3:hpP>=.35?2:1,MN=['','Brąz','Srebro','Złoto'];let mtxt='';
@@ -768,11 +783,12 @@ async function win(){const g=G;if(!g||g.done)return;g.done=true;const cfg=g.cfg;
   if(cfg.c===5){await story([['V','Niemożliwe… Słowa, wstyd, porównania… Nic na ciebie nie działa.'],['@','Działa. Czuję to wszystko. Ale to ja decyduję, w co wierzę.'],['N','Portal gaśnie. Miasto budzi się spokojne. Mira, Bastion i Echo stają obok ciebie. Nie najgłośniejsza drużyna na świecie, ale najprawdziwsza.'],['N','{name}, zostałeś Strażnikiem na zawsze. Twoje tarcze, oddech i wartości są twoje, także poza grą.']]);
    const k=await ask({title:'Koniec kampanii. Ale nie koniec przygody.',text:'Możesz rozpocząć <b>Tryb Legendy</b>: kampania od nowa, silniejsi wrogowie, a ty zachowujesz ulepszenia, poziom i kryształy. Arena czeka na nowe rekordy.',opts:['Rozpocznij Tryb Legendy','Zostań na mapie']});
    if(k===0){S.ng=(S.ng||0)+1;S.prog=0;save()}}}
+ if(cfg.boss&&cfg.c<5&&!cfg.arena){const k=await ask({title:'Rozdział '+(cfg.c+1)+' ukończony!',text:'Następny: <b>'+CH[cfg.c+1].n+'</b>.',opts:['Dalej do rozdziału '+(cfg.c+2),'Wróć na mapę']});if(k===0){lastPlay=0;return play(Math.min(S.prog,23),'po bossie')}}
  show('map')}
-async function lose(){const g=G;if(!g)return;const cfg=g.cfg;const cr=Math.round(g.cr*.6)+5;S.cr+=cr;S.xp+=15;
+async function lose(){const g=G;if(!g)return;const cfg=g.cfg;logEv('przegrana misja '+(cfg.i+1));const cr=Math.round(g.cr*.6)+5;S.cr+=cr;S.xp+=15;
  let rec='';if(cfg.arena&&g.wave>S.arena){S.arena=g.wave;rec=`<br><br><b style="color:var(--lime)">Nowy rekord areny: fala ${g.wave}!</b>`}save();
  const k=await ask({title:cfg.arena?'Koniec areny':'Trening zaliczony',text:`${pick(GROW)}<br><br>Zatrzymujesz <b style="color:var(--lime)">+${cr}</b> kryształów i doświadczenie. Wydaj je w ulepszeniach, a następna próba będzie łatwiejsza.${rec}`,opts:['Jeszcze raz','Mapa']});
- if(k===0)play(cfg.i);else show('map')}
+ if(k===0)play(cfg.i,'jeszcze raz');else show('map')}
 
 
 /* ---------- SAVE CODE ---------- */
